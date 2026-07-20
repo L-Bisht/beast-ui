@@ -5,6 +5,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/icons" },
     { "path": "./packages/lab" },
-    { "path": "./apps/docs" }
+    { "path": "./apps/docs" },
+    { "path": "./tsconfig.e2e.json" }
   ]
 }
