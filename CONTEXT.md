@@ -91,7 +91,7 @@ A set of interactive controls that swap the content displayed in a related panel
 _Avoid_: TabContainer, TabBar
 
 **Docs Site**:
-The official, comprehensive documentation and interactive demonstration environment for Beast UI, built as a Vite SPA in `apps/playground`.
+The official, comprehensive documentation and interactive demonstration environment for Beast UI, built as a Vite SPA in `apps/docs`. It separates visual usage from API reference data (auto-generated from TypeScript) mimicking MUI's documentation structure.
 _Avoid_: Playground (deprecated term), Docs App
 
 **Glaze**:

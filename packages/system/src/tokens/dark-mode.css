@@ -49,6 +49,12 @@
     --beast-color-border:          var(--beast-gray-700);
     --beast-color-border-structural: var(--beast-gray-800);
     --beast-color-muted:           var(--beast-gray-400);
+    --beast-color-surface-raised:  var(--beast-gray-800);
+    --beast-color-neutral:         var(--beast-gray-400);
+    --beast-color-neutral-muted:   var(--beast-gray-600);
+    --beast-color-text:            var(--beast-gray-100);
+    --beast-color-text-secondary:  var(--beast-gray-400);
+    --beast-color-background:      var(--beast-gray-950);
   }
 }
 
@@ -88,6 +94,12 @@
   --beast-color-border:          var(--beast-gray-700);
   --beast-color-border-structural: var(--beast-gray-800);
   --beast-color-muted:           var(--beast-gray-400);
+  --beast-color-surface-raised:  var(--beast-gray-800);
+  --beast-color-neutral:         var(--beast-gray-400);
+  --beast-color-neutral-muted:   var(--beast-gray-600);
+  --beast-color-text:            var(--beast-gray-100);
+  --beast-color-text-secondary:  var(--beast-gray-400);
+  --beast-color-background:      var(--beast-gray-950);
 }
 
 /* 3. Forced light — .beast-light class */
@@ -126,4 +138,10 @@
   --beast-color-border:          var(--beast-gray-300);
   --beast-color-border-structural: var(--beast-gray-200);
   --beast-color-muted:           var(--beast-gray-500);
+  --beast-color-surface-raised:  var(--beast-gray-100);
+  --beast-color-neutral:         var(--beast-gray-500);
+  --beast-color-neutral-muted:   var(--beast-gray-400);
+  --beast-color-text:            var(--beast-gray-900);
+  --beast-color-text-secondary:  var(--beast-gray-500);
+  --beast-color-background:      #ffffff;
 }

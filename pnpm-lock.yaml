@@ -57,6 +57,52 @@ importers:
         specifier: ^3.2.3
         version: 3.2.6(@types/debug@4.1.13)(@types/node@24.13.2)(jsdom@29.1.1)(lightningcss@1.32.0)(yaml@2.9.0)
 
+  apps/grove:
+    dependencies:
+      '@beast-ui/core':
+        specifier: 1.0.0
+        version: 1.0.0(@beast-ui/system@1.0.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@beast-ui/system':
+        specifier: 1.0.0
+        version: 1.0.0
+      react:
+        specifier: ^19.2.6
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.2.6
+        version: 19.2.7(react@19.2.7)
+      react-router-dom:
+        specifier: ^7.17.0
+        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@testing-library/jest-dom':
+        specifier: ^6.9.1
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.17)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.1
+        version: 6.0.2(vite@8.0.16(@types/node@24.13.2)(esbuild@0.27.7)(yaml@2.9.0))
+      jsdom:
+        specifier: ^29.1.1
+        version: 29.1.1
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+      vite:
+        specifier: ^8.0.12
+        version: 8.0.16(@types/node@24.13.2)(esbuild@0.27.7)(yaml@2.9.0)
+      vitest:
+        specifier: ^3.2.3
+        version: 3.2.6(@types/debug@4.1.13)(@types/node@24.13.2)(jsdom@29.1.1)(lightningcss@1.32.0)(yaml@2.9.0)
+
   apps/playground:
     dependencies:
       '@beast-ui/core':
@@ -242,7 +288,14 @@ importers:
         specifier: ^19.2.3
         version: 19.2.3(@types/react@19.2.17)
 
-  packages/system: {}
+  packages/system:
+    devDependencies:
+      vite:
+        specifier: ^8.0.12
+        version: 8.0.16(@types/node@24.13.2)(esbuild@0.27.7)(yaml@2.9.0)
+      vite-plugin-dts:
+        specifier: ^4.5.4
+        version: 4.5.4(@types/node@24.13.2)(rollup@4.61.1)(typescript@6.0.3)(vite@8.0.16(@types/node@24.13.2)(esbuild@0.27.7)(yaml@2.9.0))
 
 packages:
 
@@ -440,6 +493,16 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
+
+  '@beast-ui/core@1.0.0':
+    resolution: {integrity: sha512-k2dqCp4QDagKoNzX2XQKazYHTCo8gm+PmPyg+DKlIs15DsX5U1qBmD2HpRqU8wU63+dcFO0DCzEDG/IbTi5ADA==}
+    peerDependencies:
+      '@beast-ui/system': 1.0.0
+      react: ^18 || ^19
+      react-dom: ^18 || ^19
+
+  '@beast-ui/system@1.0.0':
+    resolution: {integrity: sha512-k3CJDt/m4fbtNkUDPDJElGFYVWn/u1hpAYaYckvqu3zpxVV4k509MKyN+3G/URxBS8Z9CRysv5560rWxTtEZUA==}
 
   '@bramus/specificity@2.4.2':
     resolution: {integrity: sha512-ctxtJ/eA+t+6q2++vj5j7FYX3nRu311q1wfYH3xjlLOsczhlhxAg2FWNUXhpGvAw3BWo1xBcvOV6/YLc2r5FJw==}
@@ -5651,6 +5714,16 @@ snapshots:
   '@bcoe/v8-coverage@0.2.3': {}
 
   '@bcoe/v8-coverage@1.0.2': {}
+
+  '@beast-ui/core@1.0.0(@beast-ui/system@1.0.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@beast-ui/system': 1.0.0
+      react: 19.2.7
+      react-aria: 3.49.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react-dom: 19.2.7(react@19.2.7)
+      react-stately: 3.47.0(react@19.2.7)
+
+  '@beast-ui/system@1.0.0': {}
 
   '@bramus/specificity@2.4.2':
     dependencies:

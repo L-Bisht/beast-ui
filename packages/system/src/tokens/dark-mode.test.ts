@@ -14,8 +14,14 @@ const SURFACE_TOKENS = [
   '--beast-color-surface',
   '--beast-color-on-surface',
   '--beast-color-surface-variant',
+  '--beast-color-surface-raised',
   '--beast-color-border',
   '--beast-color-muted',
+  '--beast-color-neutral',
+  '--beast-color-neutral-muted',
+  '--beast-color-text',
+  '--beast-color-text-secondary',
+  '--beast-color-background',
 ];
 
 const ALL_SEMANTIC = [...ROLE_VARIANTS, ...SURFACE_TOKENS];

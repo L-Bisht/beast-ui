@@ -41,6 +41,20 @@ describe('Breadcrumb Component', () => {
     expect(getAllByText('>')).toHaveLength(1);
   });
 
+  it('default separator SVG has explicit dimensions to prevent scaling issues', () => {
+    const { container } = render(
+      <Breadcrumb>
+        <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+        <Breadcrumb.Item>Shoes</Breadcrumb.Item>
+      </Breadcrumb>
+    );
+
+    const svg = container.querySelector('svg');
+    expect(svg).toBeInTheDocument();
+    expect(svg).toHaveAttribute('width', '1em');
+    expect(svg).toHaveAttribute('height', '1em');
+  });
+
   it('collapses items when maxItems is exceeded', () => {
     const { getByRole, getAllByRole, queryByText } = render(
       <Breadcrumb maxItems={3}>
