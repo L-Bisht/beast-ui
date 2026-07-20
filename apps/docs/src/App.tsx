@@ -28,9 +28,12 @@ import BeastProviderDocs from './pages/docs/BeastProvider/BeastProvider.mdx';
 import BadgeDocs from './pages/docs/Badge/Badge.mdx';
 import AvatarDocs from './pages/docs/Avatar/Avatar.mdx';
 import AlertDocs from './pages/docs/Alert/Alert.mdx';
+import AlertApi from './pages/docs/Alert/AlertApi';
+import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Flex, Text } from '@beast-ui/core';
 import { DocsLayout } from './components/Layout/DocsLayout';
+import { ComponentPageLayout } from './components/ComponentTabs/ComponentPageLayout';
 import ButtonDocs from './pages/docs/Button/Button.mdx';
 
 function Home() {
@@ -44,42 +47,54 @@ function Home() {
   );
 }
 
+/** Simple wrapper for components that don't yet have an API tab */
+function DocOnly({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
 function App() {
   return (
     <Routes>
       <Route element={<DocsLayout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/components/button" element={<ButtonDocs />} />
-        <Route path="/components/alert" element={<AlertDocs />} />
-        <Route path="/components/avatar" element={<AvatarDocs />} />
-        <Route path="/components/badge" element={<BadgeDocs />} />
-        <Route path="/components/beastprovider" element={<BeastProviderDocs />} />
-        <Route path="/components/breadcrumb" element={<BreadcrumbDocs />} />
-        <Route path="/components/card" element={<CardDocs />} />
-        <Route path="/components/checkbox" element={<CheckboxDocs />} />
-        <Route path="/components/collapsible" element={<CollapsibleDocs />} />
-        <Route path="/components/container" element={<ContainerDocs />} />
-        <Route path="/components/dialog" element={<DialogDocs />} />
-        <Route path="/components/divider" element={<DividerDocs />} />
-        <Route path="/components/drawer" element={<DrawerDocs />} />
-        <Route path="/components/flex" element={<FlexDocs />} />
-        <Route path="/components/frame" element={<FrameDocs />} />
-        <Route path="/components/input" element={<InputDocs />} />
-        <Route path="/components/lattice" element={<LatticeDocs />} />
-        <Route path="/components/link" element={<LinkDocs />} />
-        <Route path="/components/menu" element={<MenuDocs />} />
-        <Route path="/components/progress" element={<ProgressDocs />} />
-        <Route path="/components/radio" element={<RadioDocs />} />
-        <Route path="/components/select" element={<SelectDocs />} />
-        <Route path="/components/skeleton" element={<SkeletonDocs />} />
-        <Route path="/components/spinner" element={<SpinnerDocs />} />
-        <Route path="/components/surface" element={<SurfaceDocs />} />
-        <Route path="/components/switch" element={<SwitchDocs />} />
-        <Route path="/components/tabs" element={<TabsDocs />} />
-        <Route path="/components/tag" element={<TagDocs />} />
-        <Route path="/components/text" element={<TextDocs />} />
-        <Route path="/components/toast" element={<ToastDocs />} />
-        <Route path="/components/tooltip" element={<TooltipDocs />} />
+
+        {/* Alert — has full Docs + API tabs */}
+        <Route path="/components/alert" element={<ComponentPageLayout name="alert" />}>
+          <Route index element={<AlertDocs />} />
+          <Route path="api" element={<AlertApi />} />
+        </Route>
+
+        {/* All other components — flat routes (no API tab yet) */}
+        <Route path="/components/button" element={<DocOnly><ButtonDocs /></DocOnly>} />
+        <Route path="/components/avatar" element={<DocOnly><AvatarDocs /></DocOnly>} />
+        <Route path="/components/badge" element={<DocOnly><BadgeDocs /></DocOnly>} />
+        <Route path="/components/beastprovider" element={<DocOnly><BeastProviderDocs /></DocOnly>} />
+        <Route path="/components/breadcrumb" element={<DocOnly><BreadcrumbDocs /></DocOnly>} />
+        <Route path="/components/card" element={<DocOnly><CardDocs /></DocOnly>} />
+        <Route path="/components/checkbox" element={<DocOnly><CheckboxDocs /></DocOnly>} />
+        <Route path="/components/collapsible" element={<DocOnly><CollapsibleDocs /></DocOnly>} />
+        <Route path="/components/container" element={<DocOnly><ContainerDocs /></DocOnly>} />
+        <Route path="/components/dialog" element={<DocOnly><DialogDocs /></DocOnly>} />
+        <Route path="/components/divider" element={<DocOnly><DividerDocs /></DocOnly>} />
+        <Route path="/components/drawer" element={<DocOnly><DrawerDocs /></DocOnly>} />
+        <Route path="/components/flex" element={<DocOnly><FlexDocs /></DocOnly>} />
+        <Route path="/components/frame" element={<DocOnly><FrameDocs /></DocOnly>} />
+        <Route path="/components/input" element={<DocOnly><InputDocs /></DocOnly>} />
+        <Route path="/components/lattice" element={<DocOnly><LatticeDocs /></DocOnly>} />
+        <Route path="/components/link" element={<DocOnly><LinkDocs /></DocOnly>} />
+        <Route path="/components/menu" element={<DocOnly><MenuDocs /></DocOnly>} />
+        <Route path="/components/progress" element={<DocOnly><ProgressDocs /></DocOnly>} />
+        <Route path="/components/radio" element={<DocOnly><RadioDocs /></DocOnly>} />
+        <Route path="/components/select" element={<DocOnly><SelectDocs /></DocOnly>} />
+        <Route path="/components/skeleton" element={<DocOnly><SkeletonDocs /></DocOnly>} />
+        <Route path="/components/spinner" element={<DocOnly><SpinnerDocs /></DocOnly>} />
+        <Route path="/components/surface" element={<DocOnly><SurfaceDocs /></DocOnly>} />
+        <Route path="/components/switch" element={<DocOnly><SwitchDocs /></DocOnly>} />
+        <Route path="/components/tabs" element={<DocOnly><TabsDocs /></DocOnly>} />
+        <Route path="/components/tag" element={<DocOnly><TagDocs /></DocOnly>} />
+        <Route path="/components/text" element={<DocOnly><TextDocs /></DocOnly>} />
+        <Route path="/components/toast" element={<DocOnly><ToastDocs /></DocOnly>} />
+        <Route path="/components/tooltip" element={<DocOnly><TooltipDocs /></DocOnly>} />
       </Route>
     </Routes>
   );
