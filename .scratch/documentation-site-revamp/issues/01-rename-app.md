@@ -4,9 +4,9 @@
 
 **Blocked by:** None — can start immediately.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The folder `apps/playground` is renamed to `apps/docs`.
-- [ ] The `name` in `apps/docs/package.json` is updated from `"playground"` to `"docs"`.
-- [ ] Any workspace configurations referencing `playground` are updated.
-- [ ] Running `pnpm --filter docs dev` successfully boots the app without errors.
+- [x] The folder `apps/playground` is renamed to `apps/docs`.
+- [x] The `name` in `apps/docs/package.json` is updated from `"playground"` to `"docs"`.
+- [x] Any workspace configurations referencing `playground` are updated.
+- [x] Running `pnpm --filter docs dev` successfully boots the app without errors.
