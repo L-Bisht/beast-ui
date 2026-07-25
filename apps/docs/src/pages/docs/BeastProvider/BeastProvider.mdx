@@ -1,13 +1,61 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import BeastProviderBasic from './demos/BeastProviderBasic';
 import BeastProviderBasicCode from './demos/BeastProviderBasic?raw';
+import BeastProviderColorMode from './demos/BeastProviderColorMode';
+import BeastProviderColorModeCode from './demos/BeastProviderColorMode?raw';
+import BeastProviderTheme from './demos/BeastProviderTheme';
+import BeastProviderThemeCode from './demos/BeastProviderTheme?raw';
+import BeastProviderNested from './demos/BeastProviderNested';
+import BeastProviderNestedCode from './demos/BeastProviderNested?raw';
 
 # BeastProvider
 
-Documentation for the BeastProvider component.
+An optional root wrapper that injects CSS custom property overrides and a color-mode class onto a `<div>`. All Beast UI components consume `var(--beast-*)` tokens directly from CSS — no React Context is used for styling. `BeastProvider` lets you override those tokens for a subtree without modifying global stylesheets.
 
-## Basic Usage
+## Usage
+
+Wrap your application (or any subtree) with `BeastProvider`. Without any props it renders a plain `<div>` and is effectively a no-op.
 
 <CodeDemo code={BeastProviderBasicCode}>
   <BeastProviderBasic />
 </CodeDemo>
+
+## Examples
+
+### Color Mode
+
+Use `colorMode` to force a specific light/dark theme. When set to `"system"` (the default), no class is applied and the OS `prefers-color-scheme` media query controls the appearance.
+
+<CodeDemo code={BeastProviderColorModeCode}>
+  <BeastProviderColorMode />
+</CodeDemo>
+
+### Custom Theme
+
+Pass a `theme` object to override specific design tokens. Keys map to `--beast-color-*`, `--beast-space-*`, and `--beast-radius-*` CSS custom properties respectively.
+
+<CodeDemo code={BeastProviderThemeCode}>
+  <BeastProviderTheme />
+</CodeDemo>
+
+### Nested Providers
+
+`BeastProvider` can be nested. Inner providers scope their overrides to their own subtree, leaving the outer provider's tokens intact elsewhere.
+
+<CodeDemo code={BeastProviderNestedCode}>
+  <BeastProviderNested />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`BeastProvider` is not a React Context provider.** It writes overrides as inline CSS custom properties on a `<div>`. This means it only affects CSS inheritance — it does not expose any React Context value. Trying to read theme values from Context will not work.
+
+> [!NOTE]
+> **It renders a real DOM node.** `BeastProvider` always renders a `<div>` wrapper. If this creates unwanted layout side effects (e.g. inside a flex/grid container), add layout styles via the forwarded `style` or `className` props, or restructure the wrapper.
+
+> [!NOTE]
+> **`colorMode="system"` is truly hands-off.** No class is applied to the wrapper, so the OS setting controls the theme via `@media (prefers-color-scheme: dark)`. If you need to force a mode regardless of the user's OS preference, use `"light"` or `"dark"` explicitly.
+
+> [!WARNING]
+> **Token key casing matters.** Theme keys are injected verbatim as `--beast-color-{key}`. A key of `"primaryColor"` becomes `--beast-color-primaryColor`, not `--beast-color-primary-color`. Match the exact token names defined in the design system.

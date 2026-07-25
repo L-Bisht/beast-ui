@@ -1,13 +1,49 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import LatticeBasic from './demos/LatticeBasic';
 import LatticeBasicCode from './demos/LatticeBasic?raw';
+import LatticeNamedAreas from './demos/LatticeNamedAreas';
+import LatticeNamedAreasCode from './demos/LatticeNamedAreas?raw';
+import LatticeGap from './demos/LatticeGap';
+import LatticeGapCode from './demos/LatticeGap?raw';
 
 # Lattice
 
-Documentation for the Lattice component.
+A two-dimensional layout primitive built on CSS Grid. `Lattice` sets `display: grid` and exposes `columns`, `rows`, `gap`, `columnGap`, `rowGap`, and `areas` as first-class props. Pass an integer to `columns` for an equal-width `repeat(n, 1fr)` grid, or a full CSS template string for custom track sizes.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={LatticeBasicCode}>
   <LatticeBasic />
 </CodeDemo>
+
+## Examples
+
+### Named Grid Areas
+
+Use `areas` with `gridArea` to create semantic, named page layouts like header/nav/main/aside/footer.
+
+<CodeDemo code={LatticeNamedAreasCode}>
+  <LatticeNamedAreas />
+</CodeDemo>
+
+### Independent Column & Row Gaps
+
+Use `columnGap` and `rowGap` independently for asymmetric spacing. Both accept scale tokens (1–12) or raw CSS strings.
+
+<CodeDemo code={LatticeGapCode}>
+  <LatticeGap />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **`columns={n}` (integer) always creates equal-width tracks.** Passing `columns={3}` sets `grid-template-columns: repeat(3, 1fr)`. For unequal columns — e.g. a fixed sidebar with a fluid main area — pass a CSS string: `columns="240px 1fr"`.
+
+> [!WARNING]
+> **`gap` and `columnGap`/`rowGap` do not compose.** If you set both `gap` and `columnGap` (or `rowGap`), CSS gives precedence to the more specific property (`columnGap`/`rowGap`). Only use one set of gap props at a time to avoid confusion.
+
+> [!NOTE]
+> **`areas` must use a valid CSS `grid-template-areas` value.** Each row is a quoted string, and all rows must have the same number of named cells. Area names used in `areas` must match the `gridArea` style applied to child elements — `Lattice` does not validate or map area names automatically.
+
+> [!NOTE]
+> **Polymorphic via `as`.** Like all Frame-based components, `Lattice` can render as any valid HTML element (e.g. `as="ul"`) for semantic list-based grid layouts.

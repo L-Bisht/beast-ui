@@ -1,13 +1,57 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import ContainerBasic from './demos/ContainerBasic';
 import ContainerBasicCode from './demos/ContainerBasic?raw';
+import ContainerMaxWidth from './demos/ContainerMaxWidth';
+import ContainerMaxWidthCode from './demos/ContainerMaxWidth?raw';
+import ContainerPadding from './demos/ContainerPadding';
+import ContainerPaddingCode from './demos/ContainerPadding?raw';
 
 # Container
 
-Documentation for the Container component.
+A centered layout primitive that enforces a maximum width and applies consistent horizontal padding. `Container` is the standard choice for page-level content — it auto-centers with `margin: auto` and defaults to `var(--beast-space-4)` horizontal padding so content never bleeds to the viewport edge.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={ContainerBasicCode}>
   <ContainerBasic />
 </CodeDemo>
+
+## Examples
+
+### Max Width Presets
+
+The `maxWidth` prop accepts named breakpoint aliases (`"sm"`, `"md"`, `"lg"`, `"xl"`, `"full"`) or any raw CSS value (`"500px"`, `"80ch"`, etc.).
+
+| Preset | Value |
+|--------|-------|
+| `sm`   | 640px |
+| `md`   | 768px |
+| `lg`   | 1024px |
+| `xl`   | 1280px |
+| `full` | 100%  |
+
+<CodeDemo code={ContainerMaxWidthCode}>
+  <ContainerMaxWidth />
+</CodeDemo>
+
+### Custom Padding
+
+Override the default horizontal padding with any scale token (1–12) or a raw CSS string. A numeric scale value maps to `var(--beast-space-{n})`.
+
+<CodeDemo code={ContainerPaddingCode}>
+  <ContainerPadding />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`Container` strips `margin` and `padding` from `FrameProps`.** These are omitted from the forwarded props to prevent overrides that would break the centering logic. Use the dedicated `padding` prop instead of trying to pass `margin` or `padding` directly via `style` if you want scale-token values.
+
+> [!NOTE]
+> **Centering only works when the parent is full-width.** `Container` sets `margin-left: auto; margin-right: auto`. If its parent has a fixed or constrained width that's smaller than the `maxWidth`, the centering is still applied but the `maxWidth` will have no visual effect.
+
+> [!NOTE]
+> **No vertical spacing is applied by default.** `Container` only constrains and centers horizontally. For vertical rhythm, compose it with `Flex` (direction `"column"`) or add `padding` that includes vertical space via a CSS shorthand string (`padding="16px 0"`).
+
+> [!NOTE]
+> **Polymorphic via `as`.** You can render `Container` as any valid HTML element (e.g. `as="main"`, `as="section"`) for semantic correctness. The centering and padding styles are applied regardless of the element type.
