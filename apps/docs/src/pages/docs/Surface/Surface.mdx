@@ -4,10 +4,22 @@ import SurfaceBasicCode from './demos/SurfaceBasic?raw';
 
 # Surface
 
-Documentation for the Surface component.
+A foundational container that provides background styling, border radius, and elevation shadows. It serves as the visual base for most structured content in the UI.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={SurfaceBasicCode}>
   <SurfaceBasic />
 </CodeDemo>
+
+## Examples
+
+*(Additional examples coming soon)*
+
+## Caveats
+
+> [!NOTE]
+> **Surface is visual, not structural.** It provides a background and shadow but does not dictate internal layout padding or flow. Use layout primitives like `Stack` or `Box` inside a `Surface` to arrange its content.
+
+> [!WARNING]
+> **Avoid deep nesting of elevated Surfaces.** Placing heavily shadowed components inside one another can create muddy overlapping shadows and break visual hierarchy.

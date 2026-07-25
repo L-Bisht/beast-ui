@@ -4,10 +4,22 @@ import CardBasicCode from './demos/CardBasic?raw';
 
 # Card
 
-Documentation for the Card component.
+A specialized `Surface` designed to group related information and actions into a single cohesive unit. Often used for lists of entities, dashboards, or content feeds.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={CardBasicCode}>
   <CardBasic />
 </CodeDemo>
+
+## Examples
+
+*(Additional examples coming soon)*
+
+## Caveats
+
+> [!NOTE]
+> **Cards are meant to be self-contained.** While a Card can hold buttons or links, avoid putting complex interactive forms inside a standard Card unless explicitly building a form panel.
+
+> [!WARNING]
+> **Watch for nested interactivity.** If your entire Card is clickable (e.g., acts as a link), ensure you do not place other interactive elements (buttons, links) inside it, as this creates invalid HTML and breaks assistive technology.

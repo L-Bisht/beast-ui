@@ -4,10 +4,22 @@ import ToastBasicCode from './demos/ToastBasic?raw';
 
 # Toast
 
-Documentation for the Toast component.
+A brief, non-interruptive notification that appears temporarily to inform the user of a background process or outcome (e.g., "Saved successfully").
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={ToastBasicCode}>
   <ToastBasic />
 </CodeDemo>
+
+## Examples
+
+*(Additional examples coming soon)*
+
+## Caveats
+
+> [!NOTE]
+> **Toasts should auto-dismiss.** A Toast is designed to be ephemeral. It should appear, convey its message, and disappear after a few seconds without requiring user interaction.
+
+> [!WARNING]
+> **Never put critical actions in a Toast.** Because Toasts vanish automatically, users may miss them if they look away. Do not rely on Toasts for important errors or actions that the user *must* acknowledge. Use a Dialog or inline Alert instead.

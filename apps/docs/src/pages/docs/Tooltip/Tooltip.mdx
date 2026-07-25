@@ -4,10 +4,22 @@ import TooltipBasicCode from './demos/TooltipBasic?raw';
 
 # Tooltip
 
-Documentation for the Tooltip component.
+A transient popover that provides supplementary information about an element when the user hovers over or focuses on it.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={TooltipBasicCode}>
   <TooltipBasic />
 </CodeDemo>
+
+## Examples
+
+*(Additional examples coming soon)*
+
+## Caveats
+
+> [!NOTE]
+> **Keep content brief.** Tooltips should only contain short, descriptive text. Do not put rich interactive content (like forms or links) inside a Tooltip. Use a Popover for interactive content instead.
+
+> [!WARNING]
+> **Tooltips rely on hover and focus.** They are generally inaccessible on touch-only devices unless carefully triggered by a tap. Avoid hiding critical information exclusively inside a Tooltip.

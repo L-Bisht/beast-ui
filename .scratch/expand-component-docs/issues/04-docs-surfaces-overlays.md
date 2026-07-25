@@ -4,13 +4,13 @@
 
 **Blocked by:** None — can start immediately
 
-**Status:** ready-for-agent
+**Status:** completed
 
-- [ ] Surface docs updated to 4-part structure
-- [ ] Card docs updated to 4-part structure
-- [ ] Dialog docs updated to 4-part structure
-- [ ] Drawer docs updated to 4-part structure
-- [ ] Tooltip docs updated to 4-part structure
-- [ ] Alert docs updated to 4-part structure
-- [ ] Toast docs updated to 4-part structure
-- [ ] "Caveats" sections use GitHub Markdown Alerts (e.g. `> [!WARNING]`)
+- [x] Surface docs updated to 4-part structure
+- [x] Card docs updated to 4-part structure
+- [x] Dialog docs updated to 4-part structure
+- [x] Drawer docs updated to 4-part structure
+- [x] Tooltip docs updated to 4-part structure
+- [x] Alert docs updated to 4-part structure
+- [x] Toast docs updated to 4-part structure
+- [x] "Caveats" sections use GitHub Markdown Alerts (e.g. `> [!WARNING]`)
