@@ -1,6 +1,12 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import SurfaceBasic from './demos/SurfaceBasic';
 import SurfaceBasicCode from './demos/SurfaceBasic?raw';
+import SurfaceElevation from './demos/SurfaceElevation';
+import SurfaceElevationCode from './demos/SurfaceElevation?raw';
+import SurfaceRadius from './demos/SurfaceRadius';
+import SurfaceRadiusCode from './demos/SurfaceRadius?raw';
+import SurfaceVariant from './demos/SurfaceVariant';
+import SurfaceVariantCode from './demos/SurfaceVariant?raw';
 
 # Surface
 
@@ -14,7 +20,29 @@ A foundational container that provides background styling, border radius, and el
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Elevation
+
+The `elevation` prop sets the box-shadow to simulate depth. It maps to design tokens `0` through `4`.
+
+<CodeDemo code={SurfaceElevationCode}>
+  <SurfaceElevation />
+</CodeDemo>
+
+### Border Radius
+
+The `radius` prop maps to standard design tokens (`none`, `sm`, `md`, `lg`, `full`) to control the rounding of the corners.
+
+<CodeDemo code={SurfaceRadiusCode}>
+  <SurfaceRadius />
+</CodeDemo>
+
+### Glass Variant
+
+Use `variant="glass"` and the `glaze` prop to create a frosted glass effect with a background blur. You can configure both `frost` and `tint`.
+
+<CodeDemo code={SurfaceVariantCode}>
+  <SurfaceVariant />
+</CodeDemo>
 
 ## Caveats
 

@@ -1,6 +1,10 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import ToastBasic from './demos/ToastBasic';
 import ToastBasicCode from './demos/ToastBasic?raw';
+import ToastSeverities from './demos/ToastSeverities';
+import ToastSeveritiesCode from './demos/ToastSeverities?raw';
+import ToastVariants from './demos/ToastVariants';
+import ToastVariantsCode from './demos/ToastVariants?raw';
 
 # Toast
 
@@ -14,7 +18,21 @@ A brief, non-interruptive notification that appears temporarily to inform the us
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Severities
+
+Use the `toast` object's helper methods (`default`, `info`, `success`, `warning`, `danger`) to easily trigger toasts with specific semantic severities.
+
+<CodeDemo code={ToastSeveritiesCode}>
+  <ToastSeverities />
+</CodeDemo>
+
+### Variants
+
+Toasts can be displayed in multiple variants (`solid`, `outlined`, `soft`, `glass`) by passing an options object to the toast trigger function.
+
+<CodeDemo code={ToastVariantsCode}>
+  <ToastVariants />
+</CodeDemo>
 
 ## Caveats
 

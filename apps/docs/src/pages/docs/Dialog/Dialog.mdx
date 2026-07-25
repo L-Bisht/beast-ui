@@ -1,6 +1,10 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import DialogBasic from './demos/DialogBasic';
 import DialogBasicCode from './demos/DialogBasic?raw';
+import DialogSizes from './demos/DialogSizes';
+import DialogSizesCode from './demos/DialogSizes?raw';
+import DialogGlass from './demos/DialogGlass';
+import DialogGlassCode from './demos/DialogGlass?raw';
 
 # Dialog
 
@@ -14,7 +18,21 @@ A modal window that interrupts the user's workflow to demand attention, confirm 
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Sizes
+
+Dialogs come in multiple sizes (`sm`, `md`, `lg`, and `fullscreen`) to accommodate varying amounts of content.
+
+<CodeDemo code={DialogSizesCode}>
+  <DialogSizes />
+</CodeDemo>
+
+### Glass Variant
+
+Using `variant="glass"` enables a frosted glass aesthetic for the dialog surface.
+
+<CodeDemo code={DialogGlassCode}>
+  <DialogGlass />
+</CodeDemo>
 
 ## Caveats
 

@@ -1,6 +1,12 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import TabsBasic from './demos/TabsBasic';
 import TabsBasicCode from './demos/TabsBasic?raw';
+import TabsVariants from './demos/TabsVariants';
+import TabsVariantsCode from './demos/TabsVariants?raw';
+import TabsOrientation from './demos/TabsOrientation';
+import TabsOrientationCode from './demos/TabsOrientation?raw';
+import TabsControlled from './demos/TabsControlled';
+import TabsControlledCode from './demos/TabsControlled?raw';
 
 # Tabs
 
@@ -18,6 +24,30 @@ A component that organizes related content into separate views, allowing users t
 
 The basic Tabs component allows switching between different panels of content.
 
+### Variants
+
+Use the `variant` prop to change the visual style of the tabs. Supported values are `underline` (default), `filled`, and `outlined`.
+
+<CodeDemo code={TabsVariantsCode}>
+  <TabsVariants />
+</CodeDemo>
+
+### Orientation
+
+Set `orientation="vertical"` to display the tabs in a column. This is useful for side-navigation patterns within a container.
+
+<CodeDemo code={TabsOrientationCode}>
+  <TabsOrientation />
+</CodeDemo>
+
+### Controlled State
+
+You can control the active tab externally using `selectedKey` and `onSelectionChange`.
+
+<CodeDemo code={TabsControlledCode}>
+  <TabsControlled />
+</CodeDemo>
+
 ## Caveats
 
 > [!WARNING]
@@ -25,3 +55,6 @@ The basic Tabs component allows switching between different panels of content.
 
 > [!NOTE]
 > Ensure each tab panel has a logical reading order and focus management when navigating via keyboard.
+
+> [!NOTE]
+> `Tabs` automatically manages ARIA attributes (`role="tablist"`, `role="tab"`, `role="tabpanel"`, etc.) based on the structure provided by `Tabs.List`, `Tabs.Tab`, and `Tabs.Panel`.

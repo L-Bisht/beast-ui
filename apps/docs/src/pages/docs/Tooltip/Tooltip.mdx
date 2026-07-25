@@ -1,6 +1,10 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import TooltipBasic from './demos/TooltipBasic';
 import TooltipBasicCode from './demos/TooltipBasic?raw';
+import TooltipPositions from './demos/TooltipPositions';
+import TooltipPositionsCode from './demos/TooltipPositions?raw';
+import TooltipArrow from './demos/TooltipArrow';
+import TooltipArrowCode from './demos/TooltipArrow?raw';
 
 # Tooltip
 
@@ -14,7 +18,21 @@ A transient popover that provides supplementary information about an element whe
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Positions
+
+Tooltips can be positioned relative to their trigger using the `position` prop (`top`, `bottom`, `left`, `right`).
+
+<CodeDemo code={TooltipPositionsCode}>
+  <TooltipPositions />
+</CodeDemo>
+
+### Arrow
+
+Add an `arrow` prop to show a directional pointer connecting the tooltip to its trigger.
+
+<CodeDemo code={TooltipArrowCode}>
+  <TooltipArrow />
+</CodeDemo>
 
 ## Caveats
 

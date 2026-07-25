@@ -1,6 +1,10 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import AlertBasic from './demos/AlertBasic';
 import AlertBasicCode from './demos/AlertBasic?raw';
+import AlertSeverities from './demos/AlertSeverities';
+import AlertSeveritiesCode from './demos/AlertSeverities?raw';
+import AlertVariants from './demos/AlertVariants';
+import AlertVariantsCode from './demos/AlertVariants?raw';
 
 # Alert
 
@@ -14,7 +18,21 @@ A static callout that highlights important messages, warnings, or status updates
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Severities
+
+Alerts come in multiple semantic severities (`default`, `info`, `success`, `warning`, `danger`) that dictate their color and default icon.
+
+<CodeDemo code={AlertSeveritiesCode}>
+  <AlertSeverities />
+</CodeDemo>
+
+### Variants
+
+Alerts support different visual variants (`solid`, `outlined`, `soft`, `glass`) to blend seamlessly with your application's design language.
+
+<CodeDemo code={AlertVariantsCode}>
+  <AlertVariants />
+</CodeDemo>
 
 ## Caveats
 

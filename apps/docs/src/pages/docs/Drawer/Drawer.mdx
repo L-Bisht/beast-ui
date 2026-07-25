@@ -1,6 +1,10 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import DrawerBasic from './demos/DrawerBasic';
 import DrawerBasicCode from './demos/DrawerBasic?raw';
+import DrawerPositions from './demos/DrawerPositions';
+import DrawerPositionsCode from './demos/DrawerPositions?raw';
+import DrawerSizes from './demos/DrawerSizes';
+import DrawerSizesCode from './demos/DrawerSizes?raw';
 
 # Drawer
 
@@ -14,7 +18,21 @@ A slide-out panel that enters from the edge of the screen. Drawers are ideal for
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Anchor Positions
+
+Drawers can slide in from any edge of the screen: `left`, `right`, `top`, or `bottom`. The default is `right`.
+
+<CodeDemo code={DrawerPositionsCode}>
+  <DrawerPositions />
+</CodeDemo>
+
+### Sizes
+
+You can control the width (or height, for top/bottom drawers) using the `size` prop (`sm`, `md`, `lg`) or by passing a custom CSS value.
+
+<CodeDemo code={DrawerSizesCode}>
+  <DrawerSizes />
+</CodeDemo>
 
 ## Caveats
 

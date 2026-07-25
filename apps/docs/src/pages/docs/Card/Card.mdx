@@ -1,6 +1,12 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import CardBasic from './demos/CardBasic';
 import CardBasicCode from './demos/CardBasic?raw';
+import CardVariants from './demos/CardVariants';
+import CardVariantsCode from './demos/CardVariants?raw';
+import CardMedia from './demos/CardMedia';
+import CardMediaCode from './demos/CardMedia?raw';
+import CardClickable from './demos/CardClickable';
+import CardClickableCode from './demos/CardClickable?raw';
 
 # Card
 
@@ -14,7 +20,29 @@ A specialized `Surface` designed to group related information and actions into a
 
 ## Examples
 
-*(Additional examples coming soon)*
+### Variants
+
+Cards support `elevated`, `outlined`, and `glass` variants. The `elevated` variant uses a drop shadow, while `outlined` uses a subtle border.
+
+<CodeDemo code={CardVariantsCode}>
+  <CardVariants />
+</CodeDemo>
+
+### Media and Sections
+
+Cards can optionally feature a header, footer, and a prominent media element (like an image).
+
+<CodeDemo code={CardMediaCode}>
+  <CardMedia />
+</CodeDemo>
+
+### Clickable Cards
+
+Set the `clickable` prop to true to make the entire card responsive to interaction states like hover and active. 
+
+<CodeDemo code={CardClickableCode}>
+  <CardClickable />
+</CodeDemo>
 
 ## Caveats
 
