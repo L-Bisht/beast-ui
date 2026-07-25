@@ -4,10 +4,24 @@ import BreadcrumbBasicCode from './demos/BreadcrumbBasic?raw';
 
 # Breadcrumb
 
-Documentation for the Breadcrumb component.
+A navigational component that indicates the current page's location within a navigational hierarchy.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={BreadcrumbBasicCode}>
   <BreadcrumbBasic />
 </CodeDemo>
+
+## Examples
+
+### Basic Breadcrumb
+
+The basic Breadcrumb displays a simple path of links.
+
+## Caveats
+
+> [!WARNING]
+> Breadcrumbs are a secondary navigation scheme. Do not use them as a replacement for primary navigation menus.
+
+> [!NOTE]
+> For accessibility, ensure the Breadcrumb is wrapped in a `<nav>` element with an appropriate `aria-label`.

@@ -4,10 +4,24 @@ import CollapsibleBasicCode from './demos/CollapsibleBasic?raw';
 
 # Collapsible
 
-Documentation for the Collapsible component.
+An interactive component that allows users to expand or collapse content sections.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={CollapsibleBasicCode}>
   <CollapsibleBasic />
 </CodeDemo>
+
+## Examples
+
+### Basic Collapsible
+
+The basic Collapsible component toggles visibility of its content when the header is clicked.
+
+## Caveats
+
+> [!CAUTION]
+> Avoid putting essential information exclusively inside collapsibles if users are likely to miss it.
+
+> [!NOTE]
+> Ensure the toggle button has proper `aria-expanded` and `aria-controls` attributes for screen reader support.

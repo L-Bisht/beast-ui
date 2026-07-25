@@ -4,11 +4,11 @@
 
 **Blocked by:** None — can start immediately
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Breadcrumb docs updated to 4-part structure
-- [ ] Link docs updated to 4-part structure
-- [ ] Menu docs updated to 4-part structure
-- [ ] Tabs docs updated to 4-part structure
-- [ ] Collapsible docs updated to 4-part structure
-- [ ] "Caveats" sections use GitHub Markdown Alerts (e.g. `> [!WARNING]`)
+- [x] Breadcrumb docs updated to 4-part structure
+- [x] Link docs updated to 4-part structure
+- [x] Menu docs updated to 4-part structure
+- [x] Tabs docs updated to 4-part structure
+- [x] Collapsible docs updated to 4-part structure
+- [x] "Caveats" sections use GitHub Markdown Alerts (e.g. `> [!WARNING]`)

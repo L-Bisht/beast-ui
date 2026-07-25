@@ -4,10 +4,24 @@ import TabsBasicCode from './demos/TabsBasic?raw';
 
 # Tabs
 
-Documentation for the Tabs component.
+A component that organizes related content into separate views, allowing users to navigate between them.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={TabsBasicCode}>
   <TabsBasic />
 </CodeDemo>
+
+## Examples
+
+### Basic Tabs
+
+The basic Tabs component allows switching between different panels of content.
+
+## Caveats
+
+> [!WARNING]
+> Do not use Tabs for sequential steps in a process; use a Stepper or Wizard component instead.
+
+> [!NOTE]
+> Ensure each tab panel has a logical reading order and focus management when navigating via keyboard.

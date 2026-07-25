@@ -4,10 +4,24 @@ import LinkBasicCode from './demos/LinkBasic?raw';
 
 # Link
 
-Documentation for the Link component.
+An interactive text component that allows users to navigate to different pages or sections.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={LinkBasicCode}>
   <LinkBasic />
 </CodeDemo>
+
+## Examples
+
+### Basic Link
+
+The basic Link displays a styled anchor element.
+
+## Caveats
+
+> [!CAUTION]
+> Do not use a Link for actions that submit data or trigger a state change; use a Button instead.
+
+> [!NOTE]
+> Links that open in a new tab should ideally have a visual indicator and `rel="noopener noreferrer"` for security.
