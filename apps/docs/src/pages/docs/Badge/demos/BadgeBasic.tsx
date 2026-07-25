@@ -1,10 +1,17 @@
-import { Badge } from '@beast-ui/core';
+import { Badge, Avatar } from '@beast-ui/core';
 
 export default function BadgeBasic() {
   return (
-    <div>
-      {/* TODO: Add basic usage for Badge */}
-      <Badge>Basic Badge</Badge>
+    <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+      <Badge content={3}>
+        <Avatar fallback="JD" />
+      </Badge>
+      <Badge content="!" color="danger">
+        <Avatar fallback="AB" />
+      </Badge>
+      <Badge variant="dot" color="success">
+        <Avatar fallback="CD" />
+      </Badge>
     </div>
   );
 }

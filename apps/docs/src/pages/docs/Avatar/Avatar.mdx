@@ -1,13 +1,69 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import AvatarBasic from './demos/AvatarBasic';
 import AvatarBasicCode from './demos/AvatarBasic?raw';
+import AvatarFallback from './demos/AvatarFallback';
+import AvatarFallbackCode from './demos/AvatarFallback?raw';
+import AvatarSizes from './demos/AvatarSizes';
+import AvatarSizesCode from './demos/AvatarSizes?raw';
+import AvatarShapes from './demos/AvatarShapes';
+import AvatarShapesCode from './demos/AvatarShapes?raw';
+import AvatarGroup from './demos/AvatarGroup';
+import AvatarGroupCode from './demos/AvatarGroup?raw';
 
 # Avatar
 
-Documentation for the Avatar component.
+A circular or rounded image component for displaying user profile pictures, with a built-in fallback chain: image → custom fallback → name initials → default person icon. `Avatar` handles broken image URLs automatically via an `onError` handler that triggers the fallback.
 
-## Basic Usage
+## Usage
 
 <CodeDemo code={AvatarBasicCode}>
   <AvatarBasic />
 </CodeDemo>
+
+## Examples
+
+### Fallback Chain
+
+When `src` is absent or fails to load, `Avatar` falls back through three tiers: a custom `fallback` node, auto-generated initials from `name`, or a default person icon.
+
+<CodeDemo code={AvatarFallbackCode}>
+  <AvatarFallback />
+</CodeDemo>
+
+### Sizes
+
+Four named sizes map to fixed pixel dimensions. `Avatar` always has `flexShrink: 0` so it won't compress inside flex containers.
+
+<CodeDemo code={AvatarSizesCode}>
+  <AvatarSizes />
+</CodeDemo>
+
+### Shapes
+
+`circular` (default) uses `border-radius: 50%`. `rounded` uses `var(--beast-radius-md)` for a softer square look.
+
+<CodeDemo code={AvatarShapesCode}>
+  <AvatarShapes />
+</CodeDemo>
+
+### Grouped Avatars
+
+Compose multiple `Avatar` instances with negative margins and `z-index` to create a stacked avatar group.
+
+<CodeDemo code={AvatarGroupCode}>
+  <AvatarGroup />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`name` initials use only the first and last word.** `Avatar` splits the `name` string on whitespace and takes the first character of the first and last segment: `"Charlie Brown Davis"` → `"CD"`. Middle names are ignored. If you need different initials, pass an explicit `fallback` string.
+
+> [!NOTE]
+> **`src` failure is detected via `img.onError`, not eagerly.** The image is still fetched before the fallback is shown. On slow connections there may be a brief flash of the broken image state between request start and error. For known-absent images, omit `src` entirely rather than passing an empty string or a 404 URL.
+
+> [!NOTE]
+> **`alt` defaults to `name` if not provided, then to `"Avatar"`.** Always pass a meaningful `alt` when displaying a user's photo, especially when `name` is not set — otherwise screen readers will announce `"Avatar"` for every image.
+
+> [!NOTE]
+> **`glass` variant sets `backgroundColor: transparent`.** The background is see-through, so the fallback initials or icon are rendered without any background fill. Place glass avatars on a colored or gradient surface for them to be readable.

@@ -2,9 +2,9 @@ import { Spinner } from '@beast-ui/core';
 
 export default function SpinnerBasic() {
   return (
-    <div>
-      {/* TODO: Add basic usage for Spinner */}
-      <Spinner>Basic Spinner</Spinner>
+    <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+      <Spinner color="primary" />
+      <Spinner color="on-surface" />
     </div>
   );
 }
