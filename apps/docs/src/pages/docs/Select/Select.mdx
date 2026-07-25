@@ -1,13 +1,53 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import SelectBasic from './demos/SelectBasic';
 import SelectBasicCode from './demos/SelectBasic?raw';
+import SelectCompound from './demos/SelectCompound';
+import SelectCompoundCode from './demos/SelectCompound?raw';
+import SelectStates from './demos/SelectStates';
+import SelectStatesCode from './demos/SelectStates?raw';
 
 # Select
 
-Documentation for the Select component.
+A dropdown menu that allows a user to choose a single value from a list of options. Built on top of `react-aria` for full keyboard and screen reader accessibility.
 
-## Basic Usage
+## Usage
+
+Select provides two distinct APIs: a simple props-based API for flat lists, and a compound component API for grouped or complex lists. 
+
+For simple lists, pass an array of objects to the `options` prop.
 
 <CodeDemo code={SelectBasicCode}>
   <SelectBasic />
 </CodeDemo>
+
+## Examples
+
+### Compound API
+
+For advanced use cases like optgroups (`Select.Group`) or separators (`Select.Separator`), use the Compound API. Wrap your components in `Select.Root`.
+
+<CodeDemo code={SelectCompoundCode}>
+  <SelectCompound />
+</CodeDemo>
+
+### States & Validation
+
+Use `disabled` to prevent interaction, and `error` to display an inline validation message. Passing `error` visually styles the trigger and adds `aria-invalid="true"`.
+
+<CodeDemo code={SelectStatesCode}>
+  <SelectStates />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Don't mix Props API and Compound API.** Either pass the `options` prop to `<Select>`, OR use `<Select.Root>` with `<Select.Item>` children. Mixing them will result in unexpected rendering.
+
+> [!NOTE]
+> **Controlled vs Uncontrolled.** Use `defaultValue` for uncontrolled usage and `value` + `onChange` for controlled usage. Do not mix both on the same instance.
+
+> [!WARNING]
+> **Avoid massive lists without virtualization.** The default Select renders all options into the DOM when opened. For lists larger than ~200 items, consider a custom autocomplete or combo box component with virtualization.
+
+> [!NOTE]
+> **Portals and Z-Index.** The Select dropdown is rendered in a React Portal appended to `document.body` to avoid clipping issues with `overflow: hidden` containers. It automatically manages its own `z-index`.

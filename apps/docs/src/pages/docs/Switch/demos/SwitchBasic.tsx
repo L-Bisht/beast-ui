@@ -1,10 +1,11 @@
-import { Switch } from '@beast-ui/core';
+import { Switch, Flex } from '@beast-ui/core';
 
 export default function SwitchBasic() {
   return (
-    <div>
-      {/* TODO: Add basic usage for Switch */}
-      <Switch>Basic Switch</Switch>
-    </div>
+    <Flex direction="column" gap="4">
+      <Switch label="Wi-Fi" defaultChecked />
+      <Switch label="Bluetooth" />
+      <Switch label="Airplane Mode" disabled />
+    </Flex>
   );
 }

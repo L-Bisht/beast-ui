@@ -1,10 +1,11 @@
-import { Checkbox } from '@beast-ui/core';
+import { Checkbox, Flex } from '@beast-ui/core';
 
 export default function CheckboxBasic() {
   return (
-    <div>
-      {/* TODO: Add basic usage for Checkbox */}
-      <Checkbox>Basic Checkbox</Checkbox>
-    </div>
+    <Flex direction="column" gap="3">
+      <Checkbox label="Accept terms and conditions" />
+      <Checkbox label="Subscribe to newsletter" defaultChecked />
+      <Checkbox label="Disabled option" disabled />
+    </Flex>
   );
 }

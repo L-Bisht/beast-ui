@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Alert } from '@beast-ui/core';
 import { ApiTable } from '../../../components/ApiTable/ApiTable';
 import type { PropItem } from '../../../components/ApiTable/ApiTable';

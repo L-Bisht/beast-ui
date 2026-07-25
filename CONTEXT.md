@@ -36,6 +36,11 @@ _Avoid_: `glass={true}` as a boolean modifier, treating glass as orthogonal to s
 Beast UI's visual identity: "Tactile Calm" (Botanical/Moss palettes, low eye-strain, organic, and physically grounded). Components use distinct 1px structural borders rather than relying entirely on muddy drop shadows, and interactions feature a "Magnetic Press" where elements physically depress. Not vibrant, not minimal, not material.
 _Avoid_: Material Design, flat design, excessively vibrant/bold palettes
 
+**Caveat**:
+A documentation section detailing the "catches", anti-patterns, gotchas, or accessibility considerations for a component.
+_Avoid_: Gotchas, Pitfalls, Best Practices
+
+
 ### Component Names (where they differ from industry defaults)
 
 **Frame**:

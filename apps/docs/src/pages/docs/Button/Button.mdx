@@ -1,22 +1,61 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import ButtonBasic from './demos/ButtonBasic';
 import ButtonBasicCode from './demos/ButtonBasic?raw';
+import ButtonVariants from './demos/ButtonVariants';
+import ButtonVariantsCode from './demos/ButtonVariants?raw';
+import ButtonColors from './demos/ButtonColors';
+import ButtonColorsCode from './demos/ButtonColors?raw';
+import ButtonStates from './demos/ButtonStates';
+import ButtonStatesCode from './demos/ButtonStates?raw';
 
 # Button
 
-Buttons allow users to take actions, and make choices, with a single tap.
+Triggers an action or navigates to a new location with a single tap. Supports five visual variants, five semantic color roles, three sizes, icon slots, a loading state, and a full-width layout option.
 
 ## Usage
 
-Buttons are primarily used for actions and are the most common component in the system. They feature a distinct "Magnetic Press" interaction.
+The most common usage is a `solid` button with a semantic `color`. Prefer a single `solid` button as the primary call to action per view.
 
 <CodeDemo code={ButtonBasicCode}>
   <ButtonBasic />
 </CodeDemo>
 
----
+## Examples
 
-## Guidelines
+### Variants
 
-- Avoid using multiple `filled` variant buttons on the same view.
-- Use `ghost` buttons for secondary or less important actions.
+Use `variant` to choose the visual weight of the button. `solid` is the strongest; `ghost` is the weakest.
+
+<CodeDemo code={ButtonVariantsCode}>
+  <ButtonVariants />
+</CodeDemo>
+
+### Colors
+
+Use `color` to convey semantic meaning. Pair with the appropriate `variant` to match the visual hierarchy of your UI.
+
+<CodeDemo code={ButtonColorsCode}>
+  <ButtonColors />
+</CodeDemo>
+
+### States
+
+Use `loading` when an async operation is in flight. Use `disabled` when the action is unavailable. Use `fullWidth` to stretch the button to its container.
+
+<CodeDemo code={ButtonStatesCode}>
+  <ButtonStates />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Avoid multiple `solid` buttons on the same view.** Use a single `solid` button as the primary call to action and reach for `outlined`, `soft`, or `ghost` for secondary actions.
+
+> [!NOTE]
+> **`loading` sets `disabled` internally.** When `loading={true}`, click events are silently swallowed and `aria-busy="true"` is added automatically. You do not need to also pass `disabled`.
+
+> [!NOTE]
+> **Polymorphic via `as`.** Render the Button as any HTML element or router component (e.g. `as="a"`, `as={Link}`). All styles and ARIA attributes are preserved regardless of the element type.
+
+> [!WARNING]
+> **Don't use `ghost` as the sole interactive element.** Ghost buttons have no background or border, making them hard to discover for users who rely on visual affordances. Always pair a `ghost` button with a higher-contrast sibling action.

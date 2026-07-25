@@ -1,13 +1,48 @@
 import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
 import SwitchBasic from './demos/SwitchBasic';
 import SwitchBasicCode from './demos/SwitchBasic?raw';
+import SwitchColors from './demos/SwitchColors';
+import SwitchColorsCode from './demos/SwitchColors?raw';
+import SwitchSizes from './demos/SwitchSizes';
+import SwitchSizesCode from './demos/SwitchSizes?raw';
 
 # Switch
 
-Documentation for the Switch component.
+A boolean form control that toggles the state of a single setting on or off. Switches imply immediate activation and are best suited for settings, whereas Checkboxes are better suited for form submission.
 
-## Basic Usage
+## Usage
+
+Always provide a `label` to describe what the switch controls. Use `defaultChecked` for an uncontrolled switch or `checked` and `onChange` for a controlled one.
 
 <CodeDemo code={SwitchBasicCode}>
   <SwitchBasic />
 </CodeDemo>
+
+## Examples
+
+### Colors
+
+Use `color` to indicate the nature of the setting. `primary` is the default and suitable for most settings. `success` is useful for emphasizing an enabled state.
+
+<CodeDemo code={SwitchColorsCode}>
+  <SwitchColors />
+</CodeDemo>
+
+### Sizes
+
+Use `size` to scale the switch to match its surrounding context. Supports `sm`, `md` (default), and `lg`.
+
+<CodeDemo code={SwitchSizesCode}>
+  <SwitchSizes />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Switches imply immediate effect.** In mobile operating systems, switches usually save and apply settings immediately without a "Save" button. If your UI requires the user to click "Submit" to save changes, consider using a `Checkbox` instead.
+
+> [!NOTE]
+> **Use labels for accessibility.** The `label` prop is necessary to associate text with the underlying `<input type="checkbox" role="switch">`.
+
+> [!NOTE]
+> **Controlled vs Uncontrolled.** As with other inputs, do not mix `checked` and `defaultChecked` on the same Switch instance.

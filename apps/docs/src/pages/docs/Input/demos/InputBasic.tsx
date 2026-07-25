@@ -1,10 +1,10 @@
-import { Input } from '@beast-ui/core';
+import { Input, Flex } from '@beast-ui/core';
 
 export default function InputBasic() {
   return (
-    <div>
-      {/* TODO: Add basic usage for Input */}
-      <Input>Basic Input</Input>
-    </div>
+    <Flex direction="column" gap="4" style={{ maxWidth: '320px', width: '100%' }}>
+      <Input label="Email address" placeholder="you@example.com" type="email" />
+      <Input label="Password" placeholder="••••••••" type="password" />
+    </Flex>
   );
 }
