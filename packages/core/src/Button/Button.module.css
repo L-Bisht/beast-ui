@@ -56,6 +56,7 @@
 :global(.beast-button-solid.beast-button-default) {
   background-color: var(--beast-color-default, #75807A);
 }
+
 :global(.beast-button-solid.beast-button-default):hover:not(:disabled) {
   background-color: var(--beast-color-default-dark, #4b5563);
   box-shadow: var(--beast-shadow-md);
@@ -64,6 +65,7 @@
 :global(.beast-button-solid.beast-button-primary) {
   background-color: var(--beast-color-primary, #3A5A40);
 }
+
 :global(.beast-button-solid.beast-button-primary):hover:not(:disabled) {
   background-color: var(--beast-color-primary-dark, #344E41);
   box-shadow: var(--beast-shadow-md);
@@ -72,6 +74,7 @@
 :global(.beast-button-solid.beast-button-danger) {
   background-color: var(--beast-color-danger, #E07A5F);
 }
+
 :global(.beast-button-solid.beast-button-danger):hover:not(:disabled) {
   background-color: var(--beast-color-danger-dark, #3D405B);
   box-shadow: var(--beast-shadow-md);
@@ -81,6 +84,7 @@
   background-color: var(--beast-color-warning, #E9C46A);
   color: #121212;
 }
+
 :global(.beast-button-solid.beast-button-warning):hover:not(:disabled) {
   background-color: var(--beast-color-warning-dark, #E76F51);
   box-shadow: var(--beast-shadow-md);
@@ -89,6 +93,7 @@
 :global(.beast-button-solid.beast-button-success) {
   background-color: var(--beast-color-success, #588157);
 }
+
 :global(.beast-button-solid.beast-button-success):hover:not(:disabled) {
   background-color: var(--beast-color-success-dark, #3A5A40);
   box-shadow: var(--beast-shadow-md);
@@ -103,6 +108,7 @@
   border-color: var(--beast-color-default, #75807A);
   color: var(--beast-color-default, #75807A);
 }
+
 :global(.beast-button-outlined.beast-button-default):hover:not(:disabled) {
   background-color: var(--beast-color-default-light, #f3f4f6);
 }
@@ -111,6 +117,7 @@
   border-color: var(--beast-color-primary, #3A5A40);
   color: var(--beast-color-primary, #3A5A40);
 }
+
 :global(.beast-button-outlined.beast-button-primary):hover:not(:disabled) {
   background-color: var(--beast-color-primary-light, #A3B18A);
 }
@@ -119,6 +126,7 @@
   border-color: var(--beast-color-danger, #E07A5F);
   color: var(--beast-color-danger, #E07A5F);
 }
+
 :global(.beast-button-outlined.beast-button-danger):hover:not(:disabled) {
   background-color: var(--beast-color-danger-light, #F4F1DE);
 }
@@ -127,6 +135,7 @@
   border-color: var(--beast-color-warning, #E9C46A);
   color: var(--beast-color-warning, #E9C46A);
 }
+
 :global(.beast-button-outlined.beast-button-warning):hover:not(:disabled) {
   background-color: var(--beast-color-warning-light, #F4A261);
 }
@@ -135,6 +144,7 @@
   border-color: var(--beast-color-success, #588157);
   color: var(--beast-color-success, #588157);
 }
+
 :global(.beast-button-outlined.beast-button-success):hover:not(:disabled) {
   background-color: var(--beast-color-success-light, #A3B18A);
 }
@@ -144,6 +154,7 @@
   background-color: var(--beast-color-default-light, #f3f4f6);
   color: var(--beast-color-default-dark, #4b5563);
 }
+
 :global(.beast-button-soft.beast-button-default):hover:not(:disabled) {
   background-color: var(--beast-color-default, #75807A);
   color: #fff;
@@ -153,6 +164,7 @@
   background-color: var(--beast-color-primary-light, #A3B18A);
   color: var(--beast-color-primary-dark, #344E41);
 }
+
 :global(.beast-button-soft.beast-button-primary):hover:not(:disabled) {
   background-color: var(--beast-color-primary, #3A5A40);
   color: #fff;
@@ -162,6 +174,7 @@
   background-color: var(--beast-color-danger-light, #F4F1DE);
   color: var(--beast-color-danger-dark, #3D405B);
 }
+
 :global(.beast-button-soft.beast-button-danger):hover:not(:disabled) {
   background-color: var(--beast-color-danger, #E07A5F);
   color: #fff;
@@ -171,6 +184,7 @@
   background-color: var(--beast-color-warning-light, #F4A261);
   color: var(--beast-color-warning-dark, #E76F51);
 }
+
 :global(.beast-button-soft.beast-button-warning):hover:not(:disabled) {
   background-color: var(--beast-color-warning, #E9C46A);
   color: #121212;
@@ -180,6 +194,7 @@
   background-color: var(--beast-color-success-light, #A3B18A);
   color: var(--beast-color-success-dark, #3A5A40);
 }
+
 :global(.beast-button-soft.beast-button-success):hover:not(:disabled) {
   background-color: var(--beast-color-success, #588157);
   color: #fff;
@@ -190,9 +205,11 @@
   background-color: transparent;
   box-shadow: none;
 }
+
 :global(.beast-button-ghost.beast-button-default) {
   color: var(--beast-color-default, #75807A);
 }
+
 :global(.beast-button-ghost.beast-button-default):hover:not(:disabled) {
   background-color: var(--beast-color-default-light, #f3f4f6);
 }
@@ -200,6 +217,7 @@
 :global(.beast-button-ghost.beast-button-primary) {
   color: var(--beast-color-primary, #3A5A40);
 }
+
 :global(.beast-button-ghost.beast-button-primary):hover:not(:disabled) {
   background-color: var(--beast-color-primary-light, #A3B18A);
 }
@@ -207,6 +225,7 @@
 :global(.beast-button-ghost.beast-button-danger) {
   color: var(--beast-color-danger, #E07A5F);
 }
+
 :global(.beast-button-ghost.beast-button-danger):hover:not(:disabled) {
   background-color: var(--beast-color-danger-light, #F4F1DE);
 }
@@ -214,6 +233,7 @@
 :global(.beast-button-ghost.beast-button-warning) {
   color: var(--beast-color-warning, #E9C46A);
 }
+
 :global(.beast-button-ghost.beast-button-warning):hover:not(:disabled) {
   background-color: var(--beast-color-warning-light, #F4A261);
 }
@@ -221,6 +241,7 @@
 :global(.beast-button-ghost.beast-button-success) {
   color: var(--beast-color-success, #588157);
 }
+
 :global(.beast-button-ghost.beast-button-success):hover:not(:disabled) {
   background-color: var(--beast-color-success-light, #A3B18A);
 }
@@ -237,10 +258,11 @@
   background-color: transparent;
   color: var(--beast-color-default-dark, #4b5563);
 }
+
 :global(.beast-button-glass.beast-button-default):hover:not(:disabled) {
   --beast-glass-tint: color-mix(in srgb, var(--beast-color-default, #75807A) 40%, transparent);
   background-color: transparent;
-  color: #111;
+  color: var(--beast-color-text, #111);
 }
 
 :global(.beast-button-glass.beast-button-primary) {
@@ -248,10 +270,11 @@
   background-color: transparent;
   color: var(--beast-color-primary-dark, #344E41);
 }
+
 :global(.beast-button-glass.beast-button-primary):hover:not(:disabled) {
   --beast-glass-tint: color-mix(in srgb, var(--beast-color-primary, #3A5A40) 40%, transparent);
   background-color: transparent;
-  color: #111;
+  color: var(--beast-color-text, #111);
 }
 
 :global(.beast-button-glass.beast-button-danger) {
@@ -259,10 +282,11 @@
   background-color: transparent;
   color: var(--beast-color-danger-dark, #3D405B);
 }
+
 :global(.beast-button-glass.beast-button-danger):hover:not(:disabled) {
   --beast-glass-tint: color-mix(in srgb, var(--beast-color-danger, #E07A5F) 40%, transparent);
   background-color: transparent;
-  color: #111;
+  color: var(--beast-color-text, #111);
 }
 
 :global(.beast-button-glass.beast-button-warning) {
@@ -270,6 +294,7 @@
   background-color: transparent;
   color: var(--beast-color-warning-dark, #E76F51);
 }
+
 :global(.beast-button-glass.beast-button-warning):hover:not(:disabled) {
   --beast-glass-tint: color-mix(in srgb, var(--beast-color-warning, #E9C46A) 40%, transparent);
   background-color: transparent;
@@ -281,8 +306,9 @@
   background-color: transparent;
   color: var(--beast-color-success-dark, #3A5A40);
 }
+
 :global(.beast-button-glass.beast-button-success):hover:not(:disabled) {
   --beast-glass-tint: color-mix(in srgb, var(--beast-color-success, #588157) 40%, transparent);
   background-color: transparent;
-  color: #111;
+  color: var(--beast-color-text, #111);
 }

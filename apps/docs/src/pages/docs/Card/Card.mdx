@@ -1,0 +1,53 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import CardBasic from './demos/CardBasic';
+import CardBasicCode from './demos/CardBasic?raw';
+import CardVariants from './demos/CardVariants';
+import CardVariantsCode from './demos/CardVariants?raw';
+import CardMedia from './demos/CardMedia';
+import CardMediaCode from './demos/CardMedia?raw';
+import CardClickable from './demos/CardClickable';
+import CardClickableCode from './demos/CardClickable?raw';
+
+# Card
+
+A specialized `Surface` designed to group related information and actions into a single cohesive unit. Often used for lists of entities, dashboards, or content feeds.
+
+## Usage
+
+<CodeDemo code={CardBasicCode}>
+  <CardBasic />
+</CodeDemo>
+
+## Examples
+
+### Variants
+
+Cards support `elevated`, `outlined`, and `glass` variants. The `elevated` variant uses a drop shadow, while `outlined` uses a subtle border.
+
+<CodeDemo code={CardVariantsCode}>
+  <CardVariants />
+</CodeDemo>
+
+### Media and Sections
+
+Cards can optionally feature a header, footer, and a prominent media element (like an image).
+
+<CodeDemo code={CardMediaCode}>
+  <CardMedia />
+</CodeDemo>
+
+### Clickable Cards
+
+Set the `clickable` prop to true to make the entire card responsive to interaction states like hover and active. 
+
+<CodeDemo code={CardClickableCode}>
+  <CardClickable />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **Cards are meant to be self-contained.** While a Card can hold buttons or links, avoid putting complex interactive forms inside a standard Card unless explicitly building a form panel.
+
+> [!WARNING]
+> **Watch for nested interactivity.** If your entire Card is clickable (e.g., acts as a link), ensure you do not place other interactive elements (buttons, links) inside it, as this creates invalid HTML and breaks assistive technology.

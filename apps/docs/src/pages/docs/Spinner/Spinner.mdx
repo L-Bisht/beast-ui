@@ -1,0 +1,59 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import SpinnerBasic from './demos/SpinnerBasic';
+import SpinnerBasicCode from './demos/SpinnerBasic?raw';
+import SpinnerSizes from './demos/SpinnerSizes';
+import SpinnerSizesCode from './demos/SpinnerSizes?raw';
+import SpinnerColors from './demos/SpinnerColors';
+import SpinnerColorsCode from './demos/SpinnerColors?raw';
+import SpinnerInline from './demos/SpinnerInline';
+import SpinnerInlineCode from './demos/SpinnerInline?raw';
+
+# Spinner
+
+An animated loading indicator that signals an in-progress operation. `Spinner` renders an SVG ring with a CSS rotation animation and exposes a visually-hidden `label` for screen readers. It supports three named sizes, a custom numeric size, three color modes, and a `glass` variant.
+
+## Usage
+
+<CodeDemo code={SpinnerBasicCode}>
+  <SpinnerBasic />
+</CodeDemo>
+
+## Examples
+
+### Sizes
+
+Three named size steps (`sm`, `md`, `lg`) or any pixel value as a number for a custom size.
+
+<CodeDemo code={SpinnerSizesCode}>
+  <SpinnerSizes />
+</CodeDemo>
+
+### Colors
+
+`primary` and `on-surface` map to design tokens. Use `inherit` to make the spinner adopt the text color of its container — useful for inline loading buttons.
+
+<CodeDemo code={SpinnerColorsCode}>
+  <SpinnerColors />
+</CodeDemo>
+
+### Inline in a Button
+
+Compose `Spinner` with `size="sm"` and `color="inherit"` to create a loading button that doesn't change dimensions when switching state.
+
+<CodeDemo code={SpinnerInlineCode}>
+  <SpinnerInline />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`Spinner` renders a `role="status"` container but does not manage a live region for you.** The visually-hidden `label` is read when the spinner is first mounted by some screen readers, but for robust ARIA support you should also control an `aria-live="polite"` region outside the spinner to announce loading start and completion.
+
+> [!NOTE]
+> **`color="inherit"` picks up `currentColor` from the CSS cascade.** Make sure the parent element has a meaningful foreground color set. If the parent has no explicit color, it defaults to the browser's text color, which may be dark and invisible against a dark background.
+
+> [!NOTE]
+> **A custom numeric `size` bypasses the named size classes.** Passing `size={48}` sets `width` and `height` inline — no CSS class for that size is applied. If you need to target the spinner with a CSS selector by size, use the named presets instead.
+
+> [!NOTE]
+> **`glass` variant uses `backdrop-filter`.** On browsers that don't support `backdrop-filter` (e.g. older Firefox builds), the glass effect degrades gracefully to a transparent background with no blur.

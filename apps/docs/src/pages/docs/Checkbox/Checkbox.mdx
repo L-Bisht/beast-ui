@@ -1,0 +1,51 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import CheckboxBasic from './demos/CheckboxBasic';
+import CheckboxBasicCode from './demos/CheckboxBasic?raw';
+import CheckboxColors from './demos/CheckboxColors';
+import CheckboxColorsCode from './demos/CheckboxColors?raw';
+import CheckboxIndeterminate from './demos/CheckboxIndeterminate';
+import CheckboxIndeterminateCode from './demos/CheckboxIndeterminate?raw';
+
+# Checkbox
+
+A boolean form control that lets users toggle an option on or off. Supports three color roles, two sizes, an indeterminate state for "select-all" patterns, and an inline error message.
+
+## Usage
+
+Always provide a `label` so screen readers can announce the control. For "select all" scenarios use the `indeterminate` prop to indicate a partial selection.
+
+<CodeDemo code={CheckboxBasicCode}>
+  <CheckboxBasic />
+</CodeDemo>
+
+## Examples
+
+### Colors
+
+Use `color` to match the semantic context of the checkbox. `primary` suits general selection; `danger` suits destructive confirmation; `success` suits opt-in or agreement flows.
+
+<CodeDemo code={CheckboxColorsCode}>
+  <CheckboxColors />
+</CodeDemo>
+
+### Indeterminate & Error
+
+Set `indeterminate={true}` for the tri-state pattern. Pass `error` to show an inline validation message — this also adds `aria-invalid="true"` to the native input.
+
+<CodeDemo code={CheckboxIndeterminateCode}>
+  <CheckboxIndeterminate />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **`indeterminate` is a visual-only state.** HTML does not have a native indeterminate attribute that submits. Set the underlying `checked` value explicitly when you read form state; `indeterminate` only controls the visual indicator.
+
+> [!WARNING]
+> **Don't use Checkbox for mutually exclusive choices.** If only one option in a group can be selected at a time, use `Radio` / `RadioGroup` instead.
+
+> [!NOTE]
+> **`defaultChecked` vs `checked`.** Use `defaultChecked` for uncontrolled checkboxes and `checked` + `onChange` for controlled ones. Mixing both on the same instance produces a React warning.
+
+> [!WARNING]
+> **Always pair `error` with an accessible description.** The `error` prop renders an inline message and sets `aria-invalid`, but does not automatically focus the field or announce the error to all screen readers. Ensure your form submission logic focuses the first invalid field.

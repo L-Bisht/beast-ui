@@ -1,0 +1,69 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import ProgressBasic from './demos/ProgressBasic';
+import ProgressBasicCode from './demos/ProgressBasic?raw';
+import ProgressColors from './demos/ProgressColors';
+import ProgressColorsCode from './demos/ProgressColors?raw';
+import ProgressSizes from './demos/ProgressSizes';
+import ProgressSizesCode from './demos/ProgressSizes?raw';
+import ProgressIndeterminate from './demos/ProgressIndeterminate';
+import ProgressIndeterminateCode from './demos/ProgressIndeterminate?raw';
+import ProgressAnimated from './demos/ProgressAnimated';
+import ProgressAnimatedCode from './demos/ProgressAnimated?raw';
+
+# Progress
+
+A horizontal bar that visualizes how far through a task the user is. `Progress` supports determinate mode (explicit `value` from 0–`max`) and indeterminate mode (no `value`, looping animation). It also accepts a `label`, an optional inline `showValue` percentage, three track sizes, and four semantic colors.
+
+## Usage
+
+<CodeDemo code={ProgressBasicCode}>
+  <ProgressBasic />
+</CodeDemo>
+
+## Examples
+
+### Colors
+
+Use semantic colors to reinforce meaning: `primary` for neutral progress, `success` for completion, `warning` for slowdowns, `danger` for errors or critical thresholds.
+
+<CodeDemo code={ProgressColorsCode}>
+  <ProgressColors />
+</CodeDemo>
+
+### Sizes
+
+Three track heights: `sm` for compact UIs, `md` (default) for standard use, `lg` for prominent displays.
+
+<CodeDemo code={ProgressSizesCode}>
+  <ProgressSizes />
+</CodeDemo>
+
+### Indeterminate
+
+Omit `value` (or pass `undefined`) to enter indeterminate mode. The bar animates continuously to signal ongoing activity without a known end point.
+
+<CodeDemo code={ProgressIndeterminateCode}>
+  <ProgressIndeterminate />
+</CodeDemo>
+
+### Animated (Live Value)
+
+Drive `value` from state to create a real-time progress experience. Color can also change dynamically based on the current value.
+
+<CodeDemo code={ProgressAnimatedCode}>
+  <ProgressAnimated />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`showValue` has no effect in indeterminate mode.** When `value` is `undefined`, the percentage display is hidden regardless of the `showValue` prop — there is no percentage to show. Pair indeterminate mode with a `label` instead.
+
+> [!NOTE]
+> **`value` is automatically clamped to `[0, max]`.** Passing a value below 0 renders as an empty bar; passing a value above `max` renders as a full bar. The displayed percentage is always `Math.round((clamped / max) * 100)`.
+
+> [!NOTE]
+> **`max` defaults to `100`.** If your data is on a different scale (e.g., 0–1000 steps), set `max={1000}` and pass the raw step count as `value` — no manual percentage calculation required.
+
+> [!NOTE]
+> **The `label` prop serves dual purpose.** It is rendered visually above the track (when provided) and also set as `aria-label` on the `role="progressbar"` element for accessibility. If you omit `label`, ensure the progress bar has a meaningful `aria-label` or `aria-labelledby` via the forwarded props.

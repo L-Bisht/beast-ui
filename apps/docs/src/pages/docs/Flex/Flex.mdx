@@ -1,0 +1,59 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import FlexBasic from './demos/FlexBasic';
+import FlexBasicCode from './demos/FlexBasic?raw';
+import FlexDirection from './demos/FlexDirection';
+import FlexDirectionCode from './demos/FlexDirection?raw';
+import FlexAlignJustify from './demos/FlexAlignJustify';
+import FlexAlignJustifyCode from './demos/FlexAlignJustify?raw';
+import FlexWrap from './demos/FlexWrap';
+import FlexWrapCode from './demos/FlexWrap?raw';
+
+# Flex
+
+A one-dimensional layout primitive built on top of `Frame`. `Flex` sets `display: flex` and exposes the most common flexbox properties — `direction`, `gap`, `align`, `justify`, and `wrap` — as first-class props. The `gap` prop accepts scale tokens (1–12) that resolve to `var(--beast-space-{n})`, or any raw CSS string.
+
+## Usage
+
+<CodeDemo code={FlexBasicCode}>
+  <FlexBasic />
+</CodeDemo>
+
+## Examples
+
+### Direction
+
+Use `direction` to control the main axis. Defaults to `"row"`.
+
+<CodeDemo code={FlexDirectionCode}>
+  <FlexDirection />
+</CodeDemo>
+
+### Align & Justify
+
+Use `align` to control cross-axis alignment (`align-items`) and `justify` to control main-axis distribution (`justify-content`).
+
+<CodeDemo code={FlexAlignJustifyCode}>
+  <FlexAlignJustify />
+</CodeDemo>
+
+### Wrap
+
+Set `wrap="wrap"` to allow items to flow onto new lines when the container is too narrow.
+
+<CodeDemo code={FlexWrapCode}>
+  <FlexWrap />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **`gap` with scale tokens only works with integers 1–12.** Any value outside that range (e.g. `gap={0}`, `gap={13}`, `gap="0.5"`) is passed through as a raw CSS string. Use `gap="0"` explicitly for no gap.
+
+> [!NOTE]
+> **`Flex` forwards all `Frame` props.** Because `Flex` is built on `Frame`, you can use `Frame`'s `padding`, `margin`, `display`, `overflow`, `variant`, and `glaze` props directly on `Flex`. Be aware that setting `display` on `Flex` will override the built-in `display: flex`.
+
+> [!WARNING]
+> **Don't nest `Flex` inside itself for grid-like layouts.** For two-dimensional layouts, use `Lattice` (CSS Grid) instead of nesting multiple `Flex` components — it produces more maintainable markup and better alignment control.
+
+> [!NOTE]
+> **Polymorphic via `as`.** Render `Flex` as any valid HTML element (e.g. `as="nav"`, `as="ul"`) for semantic correctness. All flex styling is applied regardless of the element type.

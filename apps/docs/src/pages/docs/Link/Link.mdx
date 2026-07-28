@@ -1,0 +1,63 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import LinkBasic from './demos/LinkBasic';
+import LinkBasicCode from './demos/LinkBasic?raw';
+import LinkColors from './demos/LinkColors';
+import LinkColorsCode from './demos/LinkColors?raw';
+import LinkUnderline from './demos/LinkUnderline';
+import LinkUnderlineCode from './demos/LinkUnderline?raw';
+import LinkExternal from './demos/LinkExternal';
+import LinkExternalCode from './demos/LinkExternal?raw';
+
+# Link
+
+An interactive text component that allows users to navigate to different pages or sections.
+
+## Usage
+
+<CodeDemo code={LinkBasicCode}>
+  <LinkBasic />
+</CodeDemo>
+
+## Examples
+
+### Basic Link
+
+The basic Link displays a styled anchor element.
+
+### Colors
+
+Use the `color` prop to convey semantic meaning or match the surrounding text context. `inherit` is useful when the link should blend in with the parent element's text color.
+
+<CodeDemo code={LinkColorsCode}>
+  <LinkColors />
+</CodeDemo>
+
+### Underline Modes
+
+Control when the underline appears using the `underline` prop. Defaults to `hover`. Use `always` for links in body copy where they might otherwise be hard to spot, and `none` for links in nav menus or cards where the layout makes it obvious they are interactive.
+
+<CodeDemo code={LinkUnderlineCode}>
+  <LinkUnderline />
+</CodeDemo>
+
+### External Links
+
+Set the `external` prop to `true` to indicate the link leads to an external site. This automatically adds `target="_blank"` and `rel="noopener noreferrer"` for security.
+
+<CodeDemo code={LinkExternalCode}>
+  <LinkExternal />
+</CodeDemo>
+
+## Caveats
+
+> [!CAUTION]
+> Do not use a Link for actions that submit data or trigger a state change; use a Button instead.
+
+> [!WARNING]
+> Be mindful of `underline="none"` in dense paragraphs. Users relying on visual cues might miss interactive text if it isn't clearly demarcated.
+
+> [!NOTE]
+> Links that open in a new tab (e.g. `external={true}`) should ideally have a visual indicator so users aren't surprised when a new tab opens.
+
+> [!NOTE]
+> **Polymorphic via `as`.** Like Button, Link supports the `as` prop. Render it as a router link (e.g., `as={RouterLink}`) to maintain styling while using your framework's client-side routing.

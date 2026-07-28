@@ -1,0 +1,43 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import AlertBasic from './demos/AlertBasic';
+import AlertBasicCode from './demos/AlertBasic?raw';
+import AlertSeverities from './demos/AlertSeverities';
+import AlertSeveritiesCode from './demos/AlertSeverities?raw';
+import AlertVariants from './demos/AlertVariants';
+import AlertVariantsCode from './demos/AlertVariants?raw';
+
+# Alert
+
+A static callout that highlights important messages, warnings, or status updates inline within the page content.
+
+## Usage
+
+<CodeDemo code={AlertBasicCode}>
+  <AlertBasic />
+</CodeDemo>
+
+## Examples
+
+### Severities
+
+Alerts come in multiple semantic severities (`default`, `info`, `success`, `warning`, `danger`) that dictate their color and default icon.
+
+<CodeDemo code={AlertSeveritiesCode}>
+  <AlertSeverities />
+</CodeDemo>
+
+### Variants
+
+Alerts support different visual variants (`solid`, `outlined`, `soft`, `glass`) to blend seamlessly with your application's design language.
+
+<CodeDemo code={AlertVariantsCode}>
+  <AlertVariants />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **Alerts are persistent.** Unlike Toasts, Alerts typically remain on the screen until dismissed by the user or until the underlying condition is resolved.
+
+> [!WARNING]
+> **Beware of alert fatigue.** Overusing brightly colored Alerts can overwhelm users and cause them to ignore important information. Reserve red (error) or yellow (warning) alerts only for situations that truly require attention.

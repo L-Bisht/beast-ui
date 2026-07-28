@@ -1,0 +1,79 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import TextBasic from './demos/TextBasic';
+import TextBasicCode from './demos/TextBasic?raw';
+import TextSizes from './demos/TextSizes';
+import TextSizesCode from './demos/TextSizes?raw';
+import TextWeights from './demos/TextWeights';
+import TextWeightsCode from './demos/TextWeights?raw';
+import TextColors from './demos/TextColors';
+import TextColorsCode from './demos/TextColors?raw';
+import TextTruncate from './demos/TextTruncate';
+import TextTruncateCode from './demos/TextTruncate?raw';
+import TextPolymorphic from './demos/TextPolymorphic';
+import TextPolymorphicCode from './demos/TextPolymorphic?raw';
+
+# Text
+
+A flexible typography primitive that renders styled text with full control over size, weight, color, and alignment via design tokens. `Text` defaults to a `<p>` element and accepts an `as` prop to render as any HTML element — from headings to spans to blockquotes — without losing the styling API.
+
+## Usage
+
+<CodeDemo code={TextBasicCode}>
+  <TextBasic />
+</CodeDemo>
+
+## Examples
+
+### Sizes
+
+Six named size steps (`xs` through `2xl`) map directly to `--beast-font-size-*` tokens.
+
+<CodeDemo code={TextSizesCode}>
+  <TextSizes />
+</CodeDemo>
+
+### Weights
+
+Four weight values (`normal`, `medium`, `semibold`, `bold`) map to `--beast-font-weight-*` tokens.
+
+<CodeDemo code={TextWeightsCode}>
+  <TextWeights />
+</CodeDemo>
+
+### Colors
+
+Semantic color aliases pull from the design token palette. Use them for contextual meaning rather than arbitrary hex values.
+
+<CodeDemo code={TextColorsCode}>
+  <TextColors />
+</CodeDemo>
+
+### Truncation
+
+Set `truncate` to clip overflowing text with an ellipsis. The parent must have a constrained width for this to take effect.
+
+<CodeDemo code={TextTruncateCode}>
+  <TextTruncate />
+</CodeDemo>
+
+### Polymorphic Rendering
+
+Use the `as` prop to change the rendered HTML element. Heading levels, inline spans, blockquotes, and more all accept the same styling API.
+
+<CodeDemo code={TextPolymorphicCode}>
+  <TextPolymorphic />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`truncate` requires a width constraint on the parent.** `Text` applies `overflow: hidden; text-overflow: ellipsis; white-space: nowrap` inline. If the parent grows to fit its content (e.g. `display: flex` without a fixed width), the ellipsis will never appear.
+
+> [!NOTE]
+> **`as` changes the DOM element, not the default styles.** `Text` applies no heading-specific CSS — no `margin`, `line-height` resets, or browser UA styles are cleared. When using `as="h1"`, browser heading defaults (large margins, font size) still apply unless you override them via `size` and `style`.
+
+> [!NOTE]
+> **`color` values map to `--beast-color-{value}` tokens.** Passing a raw hex or non-token string here will not work — use `style={{ color: '#...' }}` instead for one-off overrides outside the token palette.
+
+> [!NOTE]
+> **`align` is applied as `text-align` inline.** It does not affect block layout (flexbox alignment). To center a `Text` block inside a flex container, align the container itself.

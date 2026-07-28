@@ -1,0 +1,69 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import BadgeBasic from './demos/BadgeBasic';
+import BadgeBasicCode from './demos/BadgeBasic?raw';
+import BadgeVariants from './demos/BadgeVariants';
+import BadgeVariantsCode from './demos/BadgeVariants?raw';
+import BadgePositions from './demos/BadgePositions';
+import BadgePositionsCode from './demos/BadgePositions?raw';
+import BadgeMaxCap from './demos/BadgeMaxCap';
+import BadgeMaxCapCode from './demos/BadgeMaxCap?raw';
+import BadgeInvisible from './demos/BadgeInvisible';
+import BadgeInvisibleCode from './demos/BadgeInvisible?raw';
+
+# Badge
+
+An overlay indicator that attaches to a child element to display a count, status dot, or short label. `Badge` wraps its children in a `position: relative` container and absolutely positions the badge pip at one of four corners. It supports numeric content with an optional `max` cap, five color semantics, and five visual variants.
+
+## Usage
+
+<CodeDemo code={BadgeBasicCode}>
+  <BadgeBasic />
+</CodeDemo>
+
+## Examples
+
+### Variants
+
+`solid` is the default. `outlined` uses a border with the surface color as the background. `soft` uses a tinted background. `dot` ignores `content` and renders a small circle. `glass` applies the glassmorphism treatment.
+
+<CodeDemo code={BadgeVariantsCode}>
+  <BadgeVariants />
+</CodeDemo>
+
+### Positions
+
+Use `position` to anchor the badge to any of the four corners of the child element.
+
+<CodeDemo code={BadgePositionsCode}>
+  <BadgePositions />
+</CodeDemo>
+
+### Numeric Cap (`max`)
+
+When `content` is a number and exceeds `max`, the badge displays `{max}+` instead of the raw value. Useful for notification counts that would overflow the pip.
+
+<CodeDemo code={BadgeMaxCapCode}>
+  <BadgeMaxCap />
+</CodeDemo>
+
+### Toggling Visibility
+
+Set `invisible` to `true` to hide the badge without unmounting it. The child element stays in place and layout is unaffected.
+
+<CodeDemo code={BadgeInvisibleCode}>
+  <BadgeInvisible />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`Badge` always renders a wrapping `<div>`.** The wrapper has `position: relative; display: inline-flex` applied inline. If you place `Badge` inside a flex or grid container, this extra `<div>` is what participates in layout — not the child. Style the container around `Badge` rather than relying on the child's own display mode.
+
+> [!NOTE]
+> **`max` only applies when `content` is a number and `variant !== "dot"`.** Passing a string like `"99"` bypasses the cap check. Ensure `content` is a JavaScript `number` type if you need capping.
+
+> [!NOTE]
+> **`dot` variant ignores `content` entirely.** Even if you pass `content={5}`, the dot renders as a small circle with no text. Use `dot` purely for online/offline status indicators.
+
+> [!NOTE]
+> **The badge is positioned with `top: 0` / `right: 0` offsets.** It overlaps the child's corner rather than floating outside it. If you need the badge to sit outside the child boundary, add a margin via `style` on the child or adjust positioning with a custom wrapper.

@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 storybook-static
+
+# Grove — local consumer test app (not tracked)
+apps/grove/

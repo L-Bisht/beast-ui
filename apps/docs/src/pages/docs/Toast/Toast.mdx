@@ -1,0 +1,43 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import ToastBasic from './demos/ToastBasic';
+import ToastBasicCode from './demos/ToastBasic?raw';
+import ToastSeverities from './demos/ToastSeverities';
+import ToastSeveritiesCode from './demos/ToastSeverities?raw';
+import ToastVariants from './demos/ToastVariants';
+import ToastVariantsCode from './demos/ToastVariants?raw';
+
+# Toast
+
+A brief, non-interruptive notification that appears temporarily to inform the user of a background process or outcome (e.g., "Saved successfully").
+
+## Usage
+
+<CodeDemo code={ToastBasicCode}>
+  <ToastBasic />
+</CodeDemo>
+
+## Examples
+
+### Severities
+
+Use the `toast` object's helper methods (`default`, `info`, `success`, `warning`, `danger`) to easily trigger toasts with specific semantic severities.
+
+<CodeDemo code={ToastSeveritiesCode}>
+  <ToastSeverities />
+</CodeDemo>
+
+### Variants
+
+Toasts can be displayed in multiple variants (`solid`, `outlined`, `soft`, `glass`) by passing an options object to the toast trigger function.
+
+<CodeDemo code={ToastVariantsCode}>
+  <ToastVariants />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **Toasts should auto-dismiss.** A Toast is designed to be ephemeral. It should appear, convey its message, and disappear after a few seconds without requiring user interaction.
+
+> [!WARNING]
+> **Never put critical actions in a Toast.** Because Toasts vanish automatically, users may miss them if they look away. Do not rely on Toasts for important errors or actions that the user *must* acknowledge. Use a Dialog or inline Alert instead.

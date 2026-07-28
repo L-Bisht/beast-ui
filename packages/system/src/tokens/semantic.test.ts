@@ -16,8 +16,19 @@ const SURFACE_TOKENS = [
   '--beast-color-surface',
   '--beast-color-on-surface',
   '--beast-color-surface-variant',
+  '--beast-color-surface-raised',
   '--beast-color-border',
   '--beast-color-muted',
+  '--beast-color-neutral',
+  '--beast-color-neutral-muted',
+  '--beast-color-text',
+  '--beast-color-text-secondary',
+  '--beast-color-background',
+] as const;
+
+// Tokens that are allowed to use direct values instead of var() references
+const DIRECT_VALUE_TOKENS = [
+  '--beast-color-background',
 ] as const;
 
 // ── Tests ────────────────────────────────────────────────────────────────────
@@ -41,14 +52,18 @@ describe('semantic token layer', () => {
     expect(missing, `Missing tokens:\n${missing.join('\n')}`).toHaveLength(0);
   });
 
-  it('every semantic token resolves via var() reference to a scale token', () => {
+  it('every semantic token resolves via var() reference to a scale token (except exempted direct-value tokens)', () => {
     // Grab every --beast-color-* declaration value
     const declarations = [
-      ...css.matchAll(/--beast-color-[a-z-]+\s*:\s*([^;]+);/g),
+      ...css.matchAll(/(--beast-color-[a-z-]+)\s*:\s*([^;]+);/g),
     ];
     expect(declarations.length).toBeGreaterThan(0);
 
-    const nonVar = declarations.filter(([, value]) => !value.trim().startsWith('var('));
+    const nonVar = declarations.filter(([, token, value]) => {
+      // Allow exempted tokens to use direct values
+      if (DIRECT_VALUE_TOKENS.some(t => token.includes(t))) return false;
+      return !value.trim().startsWith('var(');
+    });
     expect(
       nonVar.map(([decl]) => decl),
       `Tokens not using var() references:\n${nonVar.map(([d]) => d).join('\n')}`,

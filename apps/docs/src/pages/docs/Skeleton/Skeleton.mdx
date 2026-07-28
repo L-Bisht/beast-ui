@@ -1,0 +1,69 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import SkeletonBasic from './demos/SkeletonBasic';
+import SkeletonBasicCode from './demos/SkeletonBasic?raw';
+import SkeletonShapes from './demos/SkeletonShapes';
+import SkeletonShapesCode from './demos/SkeletonShapes?raw';
+import SkeletonMultiLine from './demos/SkeletonMultiLine';
+import SkeletonMultiLineCode from './demos/SkeletonMultiLine?raw';
+import SkeletonCardPlaceholder from './demos/SkeletonCardPlaceholder';
+import SkeletonCardPlaceholderCode from './demos/SkeletonCardPlaceholder?raw';
+import SkeletonAnimations from './demos/SkeletonAnimations';
+import SkeletonAnimationsCode from './demos/SkeletonAnimations?raw';
+
+# Skeleton
+
+A loading placeholder that mimics the shape of content before it arrives. `Skeleton` removes perceived latency by giving users a structural preview of the incoming layout. Three shapes (`text`, `circular`, `rectangular`), three animation modes (`pulse`, `wave`, `none`), and a `lines` shorthand for multi-line text blocks are supported.
+
+## Usage
+
+<CodeDemo code={SkeletonBasicCode}>
+  <SkeletonBasic />
+</CodeDemo>
+
+## Examples
+
+### Shapes
+
+Choose a `shape` that matches the content being loaded: `circular` for avatars, `rectangular` for images and cards, `text` for prose.
+
+<CodeDemo code={SkeletonShapesCode}>
+  <SkeletonShapes />
+</CodeDemo>
+
+### Multi-Line Text
+
+For paragraph-length text, pass `lines` with `shape="text"`. The last line is automatically rendered at 60% width to mimic a natural paragraph end.
+
+<CodeDemo code={SkeletonMultiLineCode}>
+  <SkeletonMultiLine />
+</CodeDemo>
+
+### Card Placeholder
+
+Compose multiple `Skeleton` instances to replicate the full layout of a loading card — avatar, title, thumbnail, and body text.
+
+<CodeDemo code={SkeletonCardPlaceholderCode}>
+  <SkeletonCardPlaceholder />
+</CodeDemo>
+
+### Animations
+
+Three animation modes: `pulse` fades the opacity, `wave` sweeps a highlight across. Use `none` when the page already has a global loading animation.
+
+<CodeDemo code={SkeletonAnimationsCode}>
+  <SkeletonAnimations />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`lines` only works when `shape="text"`.** Passing `lines={3}` with `shape="circular"` or `shape="rectangular"` renders a single element — the `lines` shorthand is text-specific. To stack multiple non-text skeletons, render the component multiple times.
+
+> [!NOTE]
+> **`Skeleton` always has `aria-hidden="true"`.** It is intentionally hidden from assistive technologies — screen readers should announce a loading state via a separate `role="status"` or `aria-live` region rather than reading out skeleton shapes.
+
+> [!NOTE]
+> **The last line in multi-line mode is always 60% wide.** This is a fixed internal heuristic. If your design needs a different last-line width, render individual `Skeleton` components with explicit `width` props instead of using `lines`.
+
+> [!NOTE]
+> **Width defaults to `100%` in multi-line (`lines > 1`) mode.** For a single-line text skeleton, width defaults to the browser's block size. Always set an explicit `width` (or use a parent with a constrained width) to avoid layout shifts.

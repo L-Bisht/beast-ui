@@ -1,0 +1,49 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import DividerBasic from './demos/DividerBasic';
+import DividerBasicCode from './demos/DividerBasic?raw';
+import DividerVariants from './demos/DividerVariants';
+import DividerVariantsCode from './demos/DividerVariants?raw';
+import DividerVertical from './demos/DividerVertical';
+import DividerVerticalCode from './demos/DividerVertical?raw';
+
+# Divider
+
+A semantic separator that renders an `<hr>` element. `Divider` supports both horizontal and vertical orientations, solid or dashed line styles, and a `spacing` prop that adds symmetric margin via Beast UI space tokens. The `color` prop maps to a `--beast-color-{color}` CSS custom property.
+
+## Usage
+
+<CodeDemo code={DividerBasicCode}>
+  <DividerBasic />
+</CodeDemo>
+
+## Examples
+
+### Variants & Colors
+
+Use `variant` to switch between `"solid"` (default) and `"dashed"` line styles, and `color` to apply any semantic color token.
+
+<CodeDemo code={DividerVariantsCode}>
+  <DividerVariants />
+</CodeDemo>
+
+### Vertical Orientation
+
+Set `orientation="vertical"` to render an inline vertical divider — useful for separating items in a horizontal nav or toolbar. The parent must have a defined height (or use flexbox with `align-items: center`) for the divider to be visible.
+
+<CodeDemo code={DividerVerticalCode}>
+  <DividerVertical />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Vertical dividers require an explicit height context.** A vertical `Divider` sets `height: 100%` on the `<hr>`. If the parent has no defined height, the divider collapses to zero height and becomes invisible. Use a flex container with `align-items: center` and a fixed `height`, or set an explicit `height` on the divider via `style`.
+
+> [!NOTE]
+> **`spacing` adds margin, not padding.** The `spacing` prop applies `margin-top` + `margin-bottom` for horizontal dividers, and `margin-left` + `margin-right` for vertical ones. It does not add internal space — it separates the divider from its siblings.
+
+> [!NOTE]
+> **`color` is a token name, not a CSS color value.** Passing `color="primary"` resolves to `var(--beast-color-primary)` under the hood. To use an arbitrary color, override `style` directly: `style={{ borderColor: '#f00' }}`.
+
+> [!NOTE]
+> **Accessibility is baked in.** `Divider` always renders with `role="separator"` and `aria-orientation` set automatically from the `orientation` prop. Do not override these with `...rest` props unless you have a specific accessibility reason.

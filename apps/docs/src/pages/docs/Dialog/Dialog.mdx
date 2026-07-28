@@ -1,0 +1,43 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import DialogBasic from './demos/DialogBasic';
+import DialogBasicCode from './demos/DialogBasic?raw';
+import DialogSizes from './demos/DialogSizes';
+import DialogSizesCode from './demos/DialogSizes?raw';
+import DialogGlass from './demos/DialogGlass';
+import DialogGlassCode from './demos/DialogGlass?raw';
+
+# Dialog
+
+A modal window that interrupts the user's workflow to demand attention, confirm an action, or gather required input before proceeding.
+
+## Usage
+
+<CodeDemo code={DialogBasicCode}>
+  <DialogBasic />
+</CodeDemo>
+
+## Examples
+
+### Sizes
+
+Dialogs come in multiple sizes (`sm`, `md`, `lg`, and `fullscreen`) to accommodate varying amounts of content.
+
+<CodeDemo code={DialogSizesCode}>
+  <DialogSizes />
+</CodeDemo>
+
+### Glass Variant
+
+Using `variant="glass"` enables a frosted glass aesthetic for the dialog surface.
+
+<CodeDemo code={DialogGlassCode}>
+  <DialogGlass />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **Dialogs trap focus.** When a Dialog is open, focus is restricted to elements within the Dialog. The rest of the page is inert and typically obscured by a backdrop.
+
+> [!WARNING]
+> **Do not nest Dialogs.** Opening a Dialog from within another Dialog creates a confusing user experience and can lead to complex focus management bugs. If a workflow is that complex, consider routing to a separate page instead.

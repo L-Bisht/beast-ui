@@ -1,0 +1,69 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import TagBasic from './demos/TagBasic';
+import TagBasicCode from './demos/TagBasic?raw';
+import TagVariants from './demos/TagVariants';
+import TagVariantsCode from './demos/TagVariants?raw';
+import TagWithIcon from './demos/TagWithIcon';
+import TagWithIconCode from './demos/TagWithIcon?raw';
+import TagDeletable from './demos/TagDeletable';
+import TagDeletableCode from './demos/TagDeletable?raw';
+import TagClickable from './demos/TagClickable';
+import TagClickableCode from './demos/TagClickable?raw';
+
+# Tag
+
+A compact label for categorizing, filtering, or annotating content. `Tag` supports four visual variants (`filled`, `outlined`, `soft`, `glass`), five semantic colors, optional icons, a delete button, and a clickable mode that exposes keyboard-accessible button behavior.
+
+## Usage
+
+<CodeDemo code={TagBasicCode}>
+  <TagBasic />
+</CodeDemo>
+
+## Examples
+
+### Variants & Colors
+
+All four variants work with every color. Mix and match to express the correct visual weight for your context.
+
+<CodeDemo code={TagVariantsCode}>
+  <TagVariants />
+</CodeDemo>
+
+### With Icon
+
+Pass any React node to the `icon` prop to render it before the label. Icons inherit the current color automatically.
+
+<CodeDemo code={TagWithIconCode}>
+  <TagWithIcon />
+</CodeDemo>
+
+### Deletable
+
+Pass an `onDelete` callback to render a close button inside the tag. Clicking it calls `onDelete` without triggering the tag's own `onClick`.
+
+<CodeDemo code={TagDeletableCode}>
+  <TagDeletable />
+</CodeDemo>
+
+### Clickable (Filter Tags)
+
+Set `clickable` to expose the tag as a keyboard-accessible `role="button"`. Use `onClick` to handle selection state externally.
+
+<CodeDemo code={TagClickableCode}>
+  <TagClickable />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **`clickable` and `onDelete` are independent.** Clicking the delete button always calls `onDelete` and stops event propagation — it will not trigger the tag's `onClick`. If you need both, handle them separately.
+
+> [!NOTE]
+> **`glass` variant requires a non-white background to be visible.** The glassmorphism effect uses `backdrop-filter` and a semi-transparent tint. On a plain white or single-color background it will appear nearly invisible.
+
+> [!NOTE]
+> **`clickable` changes the ARIA role to `"button"`.** This gives keyboard users Enter and Space key support via a built-in `onKeyDown` handler. If you render the tag inside a `<button>` or `<a>`, nesting interactive elements will cause an HTML validity error.
+
+> [!NOTE]
+> **`size="sm"` only affects padding and font size, not icon size.** Icons passed via `icon` inherit `font-size` from the tag's CSS, so they scale automatically, but very large SVGs may look oversized at `sm`.

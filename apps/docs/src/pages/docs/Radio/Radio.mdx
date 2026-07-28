@@ -1,0 +1,51 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import RadioBasic from './demos/RadioBasic';
+import RadioBasicCode from './demos/RadioBasic?raw';
+import RadioOrientation from './demos/RadioOrientation';
+import RadioOrientationCode from './demos/RadioOrientation?raw';
+import RadioError from './demos/RadioError';
+import RadioErrorCode from './demos/RadioError?raw';
+
+# Radio
+
+A single-selection form control for mutually exclusive choices. Individual `Radio` items must always be wrapped in a `RadioGroup`, which manages keyboard navigation, a shared `name`, and an optional group-level error state.
+
+## Usage
+
+Wrap all related radio items in a `RadioGroup` and set `defaultValue` (uncontrolled) or `value` + `onChange` (controlled) on the group — never on individual items.
+
+<CodeDemo code={RadioBasicCode}>
+  <RadioBasic />
+</CodeDemo>
+
+## Examples
+
+### Orientation
+
+Use `orientation="horizontal"` on `RadioGroup` when there are three or fewer short options and horizontal space is available.
+
+<CodeDemo code={RadioOrientationCode}>
+  <RadioOrientation />
+</CodeDemo>
+
+### Group Error
+
+Pass `error` to `RadioGroup` to display an inline validation message below all options. This also sets `aria-invalid="true"` on the group's ARIA role.
+
+<CodeDemo code={RadioErrorCode}>
+  <RadioError />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Always wrap `Radio` items in `RadioGroup`.** An unwrapped `Radio` renders a valid checkbox-like element but has no shared `name`, so multiple radios won't be mutually exclusive and keyboard navigation breaks.
+
+> [!NOTE]
+> **`RadioGroup` can be controlled or uncontrolled.** Use `defaultValue` for uncontrolled usage and `value` + `onChange` for controlled usage. Do not mix both.
+
+> [!NOTE]
+> **`disabled` can be set on the group or on individual items.** Setting `disabled` on `RadioGroup` disables all children at once. Setting it on a single `Radio` disables only that item.
+
+> [!WARNING]
+> **Don't use Radio for binary yes/no choices.** A single checkbox (`Checkbox`) or a `Switch` is more appropriate for a single toggleable option. Reserve `RadioGroup` for three or more mutually exclusive options.

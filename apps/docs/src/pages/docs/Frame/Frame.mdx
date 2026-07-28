@@ -1,0 +1,49 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import FrameBasic from './demos/FrameBasic';
+import FrameBasicCode from './demos/FrameBasic?raw';
+import FrameGlass from './demos/FrameGlass';
+import FrameGlassCode from './demos/FrameGlass?raw';
+import FramePolymorphic from './demos/FramePolymorphic';
+import FramePolymorphicCode from './demos/FramePolymorphic?raw';
+
+# Frame
+
+The foundational box primitive in Beast UI. `Frame` renders a `<div>` (or any element via `as`) and maps the `padding`, `margin`, `display`, `position`, and `overflow` props to inline CSS — with scale tokens 1–12 resolving to `var(--beast-space-{n})`. Higher-level layout components (`Flex`, `Lattice`, `Container`) are all built on top of `Frame`.
+
+## Usage
+
+<CodeDemo code={FrameBasicCode}>
+  <FrameBasic />
+</CodeDemo>
+
+## Examples
+
+### Glassmorphism
+
+Set `variant="glass"` to apply a backdrop-filter blur effect. Fine-tune the blur intensity and tint with the `glaze` prop.
+
+<CodeDemo code={FrameGlassCode}>
+  <FrameGlass />
+</CodeDemo>
+
+### Polymorphic Element (`as`)
+
+Use the `as` prop to render `Frame` as any valid HTML element. The padding, margin, and variant styles are applied regardless of the element type.
+
+<CodeDemo code={FramePolymorphicCode}>
+  <FramePolymorphic />
+</CodeDemo>
+
+## Caveats
+
+> [!NOTE]
+> **`Frame` is intentionally low-level.** It does not provide flexbox, grid, centering, or any layout opinions. For those use cases, reach for `Flex`, `Lattice`, or `Container` — they are all purpose-built wrappers around `Frame`.
+
+> [!WARNING]
+> **`variant="glass"` requires a non-transparent background ancestor.** The `backdrop-filter` CSS property blurs whatever is rendered *behind* the element. If all ancestor elements are transparent, the glass effect will be invisible. Wrap the `Frame` with a background div or image for the effect to work.
+
+> [!NOTE]
+> **Scale tokens only resolve for integers 1–12.** Any value outside that range is forwarded as a raw CSS string. For example, `padding={0}` sets `padding: 0`, while `padding="2rem"` sets `padding: 2rem`.
+
+> [!NOTE]
+> **`glaze` only takes effect with `variant="glass"`.** Setting `glaze={{ frost: 'lg' }}` on a `variant="solid"` Frame has no visible effect — the `beast-frame-glass` CSS class is not applied without `variant="glass"`.

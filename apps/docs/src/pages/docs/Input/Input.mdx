@@ -1,0 +1,51 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import InputBasic from './demos/InputBasic';
+import InputBasicCode from './demos/InputBasic?raw';
+import InputVariants from './demos/InputVariants';
+import InputVariantsCode from './demos/InputVariants?raw';
+import InputHelperError from './demos/InputHelperError';
+import InputHelperErrorCode from './demos/InputHelperError?raw';
+
+# Input
+
+A text input field that supports labels, helper text, error messages, start/end adornments, three visual variants (`outlined`, `filled`, `glass`), three sizes, and full-width layout.
+
+## Usage
+
+Pair every `Input` with a `label` for accessibility. Use `placeholder` only as a supplementary hint — never as a substitute for a label.
+
+<CodeDemo code={InputBasicCode}>
+  <InputBasic />
+</CodeDemo>
+
+## Examples
+
+### Variants
+
+Use `variant` to match the visual language of your form. `outlined` works in most contexts; `filled` suits surfaces with a distinct background; `glass` layers beautifully over image or gradient backgrounds.
+
+<CodeDemo code={InputVariantsCode}>
+  <InputVariants />
+</CodeDemo>
+
+### Helper Text & Error State
+
+Use `helperText` to give contextual hints and `error` to communicate validation failures. Passing `error` replaces `helperText` visually and sets `aria-invalid="true"` on the native input.
+
+<CodeDemo code={InputHelperErrorCode}>
+  <InputHelperError />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> **Always provide a `label`.** A `placeholder` alone is not sufficient for accessibility — it disappears when the user starts typing and is not read consistently by all screen readers.
+
+> [!NOTE]
+> **`error` takes priority over `helperText`.** When both are provided, `error` is rendered and `helperText` is hidden. Only one message is shown at a time.
+
+> [!NOTE]
+> **`size` does not map to the native `size` attribute.** The `size` prop controls visual sizing (padding, font size) via CSS classes, not the HTML `size` attribute (which sets character width). If you need the native `size`, pass it via spread props.
+
+> [!WARNING]
+> **Avoid controlled inputs without an `onChange` handler.** Passing `value` without `onChange` produces a read-only field. If you intend a read-only field, also pass `readOnly` to signal intent clearly.

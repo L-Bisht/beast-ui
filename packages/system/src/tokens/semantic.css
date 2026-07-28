@@ -52,7 +52,19 @@
   --beast-color-surface:         var(--beast-gray-50);
   --beast-color-on-surface:      var(--beast-gray-900);
   --beast-color-surface-variant: var(--beast-gray-100);
+  --beast-color-surface-raised:  var(--beast-gray-100);
   --beast-color-border:          var(--beast-gray-300);
   --beast-color-border-structural: var(--beast-gray-200);
   --beast-color-muted:           var(--beast-gray-500);
+
+  /* ─── Neutral (body copy, secondary UI elements) ─────────────────────────────────── */
+  --beast-color-neutral:         var(--beast-gray-500);
+  --beast-color-neutral-muted:   var(--beast-gray-400);
+
+  /* ─── Text ───────────────────────────────────────────────────────────────────────── */
+  --beast-color-text:            var(--beast-gray-900);
+  --beast-color-text-secondary:  var(--beast-gray-500);
+
+  /* ─── Background ─────────────────────────────────────────────────────────────────── */
+  --beast-color-background:      #ffffff;
 }

@@ -1,0 +1,47 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import CollapsibleBasic from './demos/CollapsibleBasic';
+import CollapsibleBasicCode from './demos/CollapsibleBasic?raw';
+import CollapsibleDisabled from './demos/CollapsibleDisabled';
+import CollapsibleDisabledCode from './demos/CollapsibleDisabled?raw';
+import CollapsibleControlled from './demos/CollapsibleControlled';
+import CollapsibleControlledCode from './demos/CollapsibleControlled?raw';
+
+# Collapsible
+
+An interactive component that allows users to expand or collapse content sections.
+
+## Usage
+
+<CodeDemo code={CollapsibleBasicCode}>
+  <CollapsibleBasic />
+</CodeDemo>
+
+## Examples
+
+### Basic Collapsible
+
+The basic Collapsible component toggles visibility of its content when the header is clicked.
+
+### Disabled State
+
+Set the `disabled` prop to prevent the user from interacting with the Collapsible. Make sure to also disable the trigger element if it is interactive.
+
+<CodeDemo code={CollapsibleDisabledCode}>
+  <CollapsibleDisabled />
+</CodeDemo>
+
+### Controlled State
+
+You can control the open state externally using `open` and `onOpenChange`. This is useful when you want to coordinate multiple collapsibles (e.g. an accordion) or toggle the collapsible from another element.
+
+<CodeDemo code={CollapsibleControlledCode}>
+  <CollapsibleControlled />
+</CodeDemo>
+
+## Caveats
+
+> [!CAUTION]
+> Avoid putting essential information exclusively inside collapsibles if users are likely to miss it.
+
+> [!NOTE]
+> Ensure the toggle button has proper `aria-expanded` and `aria-controls` attributes for screen reader support. The `Collapsible` component manages these automatically for the provided `trigger`.

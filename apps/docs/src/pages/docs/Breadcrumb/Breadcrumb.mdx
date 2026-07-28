@@ -1,0 +1,50 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import BreadcrumbBasic from './demos/BreadcrumbBasic';
+import BreadcrumbBasicCode from './demos/BreadcrumbBasic?raw';
+import BreadcrumbSeparators from './demos/BreadcrumbSeparators';
+import BreadcrumbSeparatorsCode from './demos/BreadcrumbSeparators?raw';
+import BreadcrumbMaxItems from './demos/BreadcrumbMaxItems';
+import BreadcrumbMaxItemsCode from './demos/BreadcrumbMaxItems?raw';
+
+# Breadcrumb
+
+A navigational component that indicates the current page's location within a navigational hierarchy.
+
+## Usage
+
+<CodeDemo code={BreadcrumbBasicCode}>
+  <BreadcrumbBasic />
+</CodeDemo>
+
+## Examples
+
+### Basic Breadcrumb
+
+The basic Breadcrumb displays a simple path of links.
+
+### Separators
+
+Use the `separator` prop to change the visual delimiter between breadcrumb items. This can be a string or a React node.
+
+<CodeDemo code={BreadcrumbSeparatorsCode}>
+  <BreadcrumbSeparators />
+</CodeDemo>
+
+### Max Items
+
+Use the `maxItems` prop to truncate long paths. The breadcrumb will automatically collapse items into an ellipsis (...) if the number of items exceeds `maxItems`. The first and last items are always preserved.
+
+<CodeDemo code={BreadcrumbMaxItemsCode}>
+  <BreadcrumbMaxItems />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> Breadcrumbs are a secondary navigation scheme. Do not use them as a replacement for primary navigation menus.
+
+> [!NOTE]
+> For accessibility, ensure the Breadcrumb is wrapped in a `<nav>` element with an appropriate `aria-label`.
+
+> [!NOTE]
+> The truncation logic guarantees that the root (first item) and the current page (last item) are never hidden, to maintain navigational context.

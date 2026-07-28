@@ -1,0 +1,50 @@
+import { CodeDemo } from '../../../components/CodeDemo/CodeDemo';
+import MenuBasic from './demos/MenuBasic';
+import MenuBasicCode from './demos/MenuBasic?raw';
+import MenuGroups from './demos/MenuGroups';
+import MenuGroupsCode from './demos/MenuGroups?raw';
+import MenuPlacements from './demos/MenuPlacements';
+import MenuPlacementsCode from './demos/MenuPlacements?raw';
+
+# Menu
+
+A navigation and action component that displays a list of choices on a temporary surface.
+
+## Usage
+
+<CodeDemo code={MenuBasicCode}>
+  <MenuBasic />
+</CodeDemo>
+
+## Examples
+
+### Basic Menu
+
+The basic Menu displays a dropdown list of selectable items.
+
+### Groups
+
+Use `<Menu.Group>` to organize related items together. Groups can optionally have a `title`.
+
+<CodeDemo code={MenuGroupsCode}>
+  <MenuGroups />
+</CodeDemo>
+
+### Placements
+
+Use the `placement` prop to position the menu relative to its trigger. Supported values are `top`, `bottom`, `left`, and `right`. The menu will automatically reposition itself if there isn't enough space in the chosen direction.
+
+<CodeDemo code={MenuPlacementsCode}>
+  <MenuPlacements />
+</CodeDemo>
+
+## Caveats
+
+> [!WARNING]
+> Ensure that menus are not too deep or nested excessively, as this can degrade the user experience, especially on mobile.
+
+> [!NOTE]
+> Keyboard navigation (arrow keys, Enter, Space, Escape) is crucial for accessible Menu components.
+
+> [!NOTE]
+> The Menu component automatically manages focus, returning it to the trigger element when closed.
