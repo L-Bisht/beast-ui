@@ -46,6 +46,9 @@ jobs:
         with:
           enablement: true
 
+      - name: Build packages
+        run: pnpm --filter './packages/**' build
+
       - name: Build docs
         run: pnpm --filter docs build
         env:
